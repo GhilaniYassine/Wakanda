@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type Ref } from 'react'
+import { useState, type Ref } from 'react'
 import { Artwork } from './Artwork'
 import { YEAR_END, type Content } from './content'
 import type { Choices, Mode } from './state'
@@ -6,8 +6,8 @@ import { fill, type Strings } from './strings'
 import type { Lang } from '../i18n/dict'
 import { Icon, cardName, chipState } from './ui'
 
-export function Start(props: { content: Content; lang: Lang; s: Strings; choices: Choices; headingRef: Ref<HTMLHeadingElement>; onStart: (mode: Mode) => void; onResume: () => void; children: ReactNode }) {
-  const { content, lang, s, choices, headingRef, onStart, onResume, children } = props
+export function Start(props: { content: Content; lang: Lang; s: Strings; choices: Choices; headingRef: Ref<HTMLHeadingElement>; onStart: (mode: Mode) => void; onResume: () => void }) {
+  const { content, lang, s, choices, headingRef, onStart, onResume } = props
   const saved = Object.keys(choices).length > 0
   // Starting again erases the saved game, so it takes a second press.
   const [confirming, setConfirming] = useState<Mode | null>(null)
@@ -68,7 +68,6 @@ export function Start(props: { content: Content; lang: Lang; s: Strings; choices
             ))}
           </ul>
         </details>
-        {children}
       </div>
     </main>
   )

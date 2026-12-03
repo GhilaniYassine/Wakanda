@@ -74,15 +74,15 @@ describe('saved game and settings', () => {
   it('switching language keeps the card and the choice, and sets the page language', async () => {
     const { user } = mount('#/year/2010')
     await user.click(screen.getByRole('button', { name: /^Aider/ }))
-    await user.click(screen.getByRole('button', { name: 'Réglages' }))
-    await user.click(screen.getByRole('button', { name: 'English' }))
+    await user.click(screen.getByRole('button', { name: 'EN, English' }))
     expect(screen.getByRole('heading', { level: 1, name: 'You made this invention bloom' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('calm motion starts from the system setting', () => {
+  it('calm motion starts from the system setting', async () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduced-motion'), addEventListener() {}, removeEventListener() {} }))
     mount()
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Réglages' }))
     expect(screen.getByRole('button', { name: 'Animations calmes' })).toHaveAttribute('aria-pressed', 'true')
     vi.unstubAllGlobals()
   })

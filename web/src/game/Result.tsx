@@ -1,7 +1,7 @@
 // What a choice does: the bloom (fast, nothing to tap) and the crack (slow, hands-on).
 import { useEffect, useRef, useState, type Ref } from 'react'
 import type { Lang } from '../i18n/dict'
-import { Artwork } from './Artwork'
+import { Picture } from './Picture'
 import type { Card, Content } from './content'
 import { aim, type Choice } from './state'
 import { fill, type Strings } from './strings'
@@ -49,7 +49,7 @@ export function Bloom({ content, card, lang, s, easy, headingRef }: Props) {
         {card.kind === 'imagined' ? ` (${s.imaginedTag})` : ''}
       </p>
       <div className={`grown colour-${card.colour}`}>
-        <Artwork art={card.artwork} />
+        <Picture card={card} lang={lang} s={s} />
       </div>
       <ul className="moments">
         {moments.map((m, i) => (
@@ -104,7 +104,7 @@ export function Crack(props: Props & { choice: Extract<Choice, { side: 'harm' }>
       <div className={fixed ? 'broken healed' : 'broken'} aria-hidden="true">
         {['left', 'right'].map((half) => (
           <div key={half} className={`half ${half} colour-${card.colour}`}>
-            <Artwork art={card.artwork} />
+            <Picture card={card} lang={lang} s={s} credit={false} />
           </div>
         ))}
         {fixed ? <span className="patch" /> : null}

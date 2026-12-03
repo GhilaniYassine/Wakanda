@@ -188,7 +188,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
           <main>
             {!choice ? (
               <>
-                <PlayCard key={card.id} card={card} lang={lang} s={s} easy={easy} headingRef={heading} />
+                <PlayCard key={card.id} card={card} lang={lang} s={s} easy={easy} calm={calm} headingRef={heading} onLean={setPreview} onChoose={choose} />
                 <div className="choices">
                   {button('harm')}
                   {button('help')}

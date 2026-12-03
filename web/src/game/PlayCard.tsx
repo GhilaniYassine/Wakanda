@@ -2,7 +2,9 @@ import type { Ref } from 'react'
 import type { Lang } from '../i18n/dict'
 import { Artwork } from './Artwork'
 import type { Card } from './content'
+import type { ChoiceSide } from './state'
 import type { Strings } from './strings'
+import { useDrag } from './useDrag'
 
 export function Sources({ card, s }: { card: Card; s: Strings }) {
   return (
@@ -26,11 +28,27 @@ export function Sources({ card, s }: { card: Card; s: Strings }) {
   )
 }
 
-export function PlayCard(props: { card: Card; lang: Lang; s: Strings; easy: boolean; headingRef: Ref<HTMLHeadingElement> }) {
-  const { card, lang, s, easy, headingRef } = props
+export function PlayCard(props: {
+  card: Card
+  lang: Lang
+  s: Strings
+  easy: boolean
+  calm: boolean
+  headingRef: Ref<HTMLHeadingElement>
+  onLean: (side: ChoiceSide | null) => void
+  onChoose: (side: ChoiceSide) => void
+}) {
+  const { card, lang, s, easy, calm, headingRef, onLean, onChoose } = props
+  const drag = useDrag({ calm, onLean, onCommit: onChoose })
   const text = card[lang]
   return (
-    <article className={`play colour-${card.colour}`} data-card={card.id}>
+    <article className={`play colour-${card.colour}`} data-card={card.id} {...drag}>
+      <span className="stamp help" aria-hidden="true">
+        {s.help}
+      </span>
+      <span className="stamp harm" aria-hidden="true">
+        {s.harm}
+      </span>
       <Artwork art={card.artwork} />
       <p className="year">{card.year}</p>
       <h1 tabIndex={-1} ref={headingRef}>

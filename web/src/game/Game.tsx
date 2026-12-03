@@ -5,10 +5,12 @@ import { useI18n } from '../i18n/I18n'
 import type { Content } from './content'
 import { CONTENT } from './data'
 import { PlayCard } from './PlayCard'
+import { Bloom, Crack } from './Result'
 import { parseRoute, type Route } from './route'
-import { EMPTY_GAME, gaugeValues, nextCard, play, sequence, unplay, type ChoiceSide, type Gauges, type Mode } from './state'
+import { EMPTY_GAME, aim, gaugeValues, nextCard, play, repair, sequence, unplay, type ChoiceSide, type Gauges, type Mode } from './state'
+import { useDeltas } from './useDeltas'
 import { STRINGS, fill } from './strings'
-import { GaugeStrip, Icon, Rail, chipLabel, describeEffects } from './ui'
+import { GaugeStrip, Icon, Rail, describeEffects } from './ui'
 
 function useRoute(): Route {
   const [route, setRoute] = useState(() => parseRoute(window.location.hash))
@@ -35,6 +37,9 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   const card = route.name === 'year' ? content.innovations.find((c) => c.year === route.year) : undefined
   const choice = card ? game.choices[card.id] : undefined
   const values = gaugeValues(content, game.choices)
+  const deltas = useDeltas(values)
+  // The card chosen on this visit reveals its harm step by step.
+  const [fresh, setFresh] = useState<string | null>(null)
   const ghost = useMemo<Gauges | null>(
     () => (card && preview && !choice ? gaugeValues(content, play(game, card.id, preview).choices) : null),
     [content, card, preview, choice, game],
@@ -59,10 +64,18 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   const choose = (side: ChoiceSide) => {
     if (!card) return
     setGame(play(game, card.id, side))
+    setFresh(card.id)
     const effects = side === 'help' ? card.effects.helpful : card.effects.harmful
     setSaid(`${side === 'help' ? s.helpedTitle : s.harmedTitle}. ${describeEffects(content, lang, s, effects)}.`)
   }
+  const fix = (safeguard: string) => {
+    if (!card) return
+    setGame(repair(game, card.id, safeguard))
+    const gauge = content.safeguards.find((g) => g.id === safeguard)!.gauge
+    setSaid({ good: s.goodAim, elsewhere: s.elsewhere, missed: s.missed }[aim(card, gauge)])
+  }
   const next = () => {
+    setFresh(null)
     const upcoming = nextCard(content, game, card?.id)
     go(upcoming ? `#/year/${upcoming.year}` : '#/2046')
   }
@@ -101,7 +114,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   }, [])
 
   return (
-    <div className={card ? 'game with-gauges' : 'game'}>
+    <div className={['game', card && 'with-gauges', choice?.side === 'help' && 'helped', choice?.side === 'harm' && 'harmed'].filter(Boolean).join(' ')}>
       {card ? (
         <button type="button" className="skip" onClick={() => document.querySelector<HTMLButtonElement>('.choices button')?.focus()}>
           {s.skip}
@@ -145,7 +158,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       ) : (
         <>
           <Rail content={content} lang={lang} s={s} choices={game.choices} current={card} />
-          <GaugeStrip content={content} lang={lang} s={s} values={values} ghost={ghost} />
+          <GaugeStrip content={content} lang={lang} s={s} values={values} ghost={ghost} deltas={deltas} />
           <main>
             {!choice ? (
               <>
@@ -155,14 +168,32 @@ export function Game({ content = CONTENT }: { content?: Content }) {
                   {button('help')}
                 </div>
               </>
+            ) : choice.side === 'help' ? (
+              <>
+                <Bloom key={card.id} content={content} card={card} lang={lang} s={s} easy={false} headingRef={heading} />
+                <div className="choices">
+                  <button type="button" className="chunky" onClick={() => choose('harm')}>
+                    {s.other}
+                  </button>
+                  <button type="button" className="chunky help" onClick={next}>
+                    {s.next}
+                  </button>
+                </div>
+              </>
             ) : (
               <>
-                <div className="scroll">
-                  <h1 tabIndex={-1} ref={heading}>
-                    {card[lang].title}
-                  </h1>
-                  <p>{chipLabel(s, choice)}</p>
-                </div>
+                <Crack
+                  key={card.id}
+                  content={content}
+                  card={card}
+                  lang={lang}
+                  s={s}
+                  easy={false}
+                  headingRef={heading}
+                  choice={choice}
+                  fresh={fresh === card.id}
+                  onRepair={fix}
+                />
                 <div className="choices">
                   <button type="button" className="chunky" onClick={() => setGame(unplay(game, card.id))}>
                     {s.change}

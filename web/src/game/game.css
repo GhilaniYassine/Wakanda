@@ -151,3 +151,37 @@ main { flex: 1; min-height: 9rem; display: flex; flex-direction: column; gap: 8p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Results */
+body:has(.game.helped) { background: var(--help-soft); }
+body:has(.game.harmed) { background: var(--harm-soft); transition: background-color 0.6s; }
+.game.helped { background: var(--help-soft); }
+.game.harmed { background: var(--harm-soft); }
+.ribbon { background: repeating-linear-gradient(45deg, var(--ink) 0 10px, var(--stripe) 10px 20px); color: var(--on-dark); font-weight: 700; font-size: 0.9rem; padding: 4px 10px; border-radius: 8px; margin-bottom: 8px; }
+.about { font-weight: 700; margin-top: 4px; }
+.moments { list-style: none; }
+.grown { margin: 12px auto 0; width: 150px; border: 3px solid var(--ink); border-radius: 50%; padding: 18px; box-shadow: 0 8px 0 var(--ink); animation: grow 0.7s var(--spring); }
+.grown .art { display: block; width: 100%; height: auto; }
+.pop { animation: pop 0.45s var(--spring) both; }
+.fade { animation: fade 0.5s both; }
+.prediction { font-size: 1.3rem; border-width: 4px; box-shadow: 0 6px 0 var(--ink); }
+.changes { font-weight: 700; margin-top: 14px; }
+.wide { width: 100%; margin-top: 12px; }
+.chunky.wide { flex: none; display: flex; }
+.safeguards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.safeguards button { min-height: 64px; }
+.chosen { font-weight: 800; margin-top: 8px; }
+.broken { position: relative; width: 190px; height: 110px; margin: 14px auto 6px; }
+.half { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 18px; display: flex; justify-content: center; align-items: center; filter: grayscale(0.7); animation: split-left 0.7s 0.4s both; }
+.half .art { width: 90px; height: 90px; }
+.half.left { clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 55%, 46% 78%, 52% 100%, 0 100%); transform: translateX(-12px) rotate(-6deg); }
+.half.right { clip-path: polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 46% 78%, 56% 55%, 44% 30%); transform: translateX(12px) rotate(6deg); animation-name: split-right; }
+.healed .half { transform: none; filter: none; animation: none; transition: transform 0.5s var(--spring), filter 0.5s; }
+.patch { position: absolute; left: 50%; top: 50%; width: 76px; height: 30px; margin: -15px 0 0 -38px; background: var(--sun); border: 3px dashed var(--ink); border-radius: 8px; transform: rotate(-12deg); animation: stamp 0.35s 0.35s both; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes grow { from { transform: scale(0.4) rotate(-20deg); } }
+@keyframes split-left { from { transform: none; filter: none; } }
+@keyframes split-right { from { transform: none; filter: none; } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }

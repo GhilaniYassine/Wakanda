@@ -141,6 +141,24 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     </button>
   )
 
+  const onStartScreen = route.name !== 'end' && !card
+  const settingsPanel = (
+        <div className="settings" role="group" aria-label={s.settings}>
+          <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
+            {s.language}
+          </button>
+          <button type="button" aria-pressed={easy} onClick={() => setEasy(!easy)}>
+            {s.easy}
+          </button>
+          <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
+            {s.calm}
+          </button>
+          <button type="button" aria-pressed={sound} onClick={toggleSound}>
+            {s.sound}
+          </button>
+        </div>
+  )
+
   // Arrows only move the focus to a side; they never commit.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -168,34 +186,19 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       ) : null}
       <header className="top">
         <a className="brand" href="#/">
+          <span className="mark" aria-hidden="true" />
           {s.name}
         </a>
         <a className="button" href="#/2046" aria-current={route.name === 'end' ? 'page' : undefined}>
           {s.my2046}
         </a>
-        {route.name !== 'start' || card ? (
+        {!onStartScreen ? (
           <button type="button" className="gear" aria-label={s.settings} aria-expanded={settings} onClick={() => setSettings(!settings)}>
             <Icon name="gear" />
           </button>
         ) : null}
       </header>
-      {/* Always shown on the start screen, behind the header button elsewhere. */}
-      {settings || (route.name !== 'end' && !card) ? (
-        <div className="settings" role="group" aria-label={s.settings}>
-          <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
-            {s.language}
-          </button>
-          <button type="button" aria-pressed={easy} onClick={() => setEasy(!easy)}>
-            {s.easy}
-          </button>
-          <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
-            {s.calm}
-          </button>
-          <button type="button" aria-pressed={sound} onClick={toggleSound}>
-            {s.sound}
-          </button>
-        </div>
-      ) : null}
+      {settings && !onStartScreen ? settingsPanel : null}
       {content.placeholder ? <p className="provisional">{s.placeholder}</p> : null}
       {!kept ? <p className="note">{s.noSave}</p> : null}
       <p className="sr" role="status">
@@ -205,7 +208,9 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       {route.name === 'end' ? (
         <Ending content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onReplay={replay} />
       ) : !card ? (
-        <Start content={content} s={s} headingRef={heading} saved={Object.keys(game.choices).length > 0} onStart={start} onResume={resume} />
+        <Start content={content} s={s} headingRef={heading} saved={Object.keys(game.choices).length > 0} onStart={start} onResume={resume}>
+          {settingsPanel}
+        </Start>
       ) : (
         <>
           <Rail content={content} lang={lang} s={s} choices={game.choices} current={card} />

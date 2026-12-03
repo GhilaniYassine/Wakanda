@@ -27,4 +27,5 @@
 | 8 artwork per card | done |
 | 9 sound, off by default | done, reuses the earlier engine's sounds (help is two notes, not three) |
 | Owner changes: new 2023 card; timeline to 2046 with imagined cards; visual polish | done |
+| Owner changes: whole card with a fading departure; pixel background | done (not tried on a real phone) |
 | Later list in the design (illustrations, offline install, share image, classroom mode) | not started |

@@ -8,6 +8,7 @@ import { Confetti } from './Confetti'
 import type { Content } from './content'
 import { CONTENT } from './data'
 import { Ending } from './Ending'
+import { clearFlights, launch } from './flight'
 import { PlayCard } from './PlayCard'
 import { Bloom, Crack } from './Result'
 import { parseRoute, type Route } from './route'
@@ -76,6 +77,10 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     [content, card, preview, choice, game, visit],
   )
 
+  // A departing card never follows the visitor to another year.
+  const place = `${route.name}:${card?.id ?? ''}`
+  useEffect(() => clearFlights, [place])
+
   // Moving to another screen moves the focus to its heading. The first render does not.
   const heading = useRef<HTMLHeadingElement>(null)
   const screen = `${route.name}:${card?.id ?? ''}:${choice?.side ?? ''}`
@@ -103,6 +108,8 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   }
   const choose = (side: ChoiceSide) => {
     if (!card) return
+    const shownCard = document.querySelector<HTMLElement>('.play')
+    if (shownCard) launch(shownCard, side, calm || easy)
     setGame(play(game, card.id, side))
     setFresh(card.id)
     engine.play(side === 'help' ? 'chime' : 'thud')
@@ -253,7 +260,10 @@ export function Game({ content = CONTENT }: { content?: Content }) {
                   onRepair={fix}
                 />
                 <div className="choices">
-                  <button type="button" className="chunky" onClick={() => setGame(unplay(game, card.id))}>
+                  <button type="button" className="chunky" onClick={() => {
+                    clearFlights()
+                    setGame(unplay(game, card.id))
+                  }}>
                     {s.change}
                   </button>
                   <button type="button" className="chunky" onClick={next}>

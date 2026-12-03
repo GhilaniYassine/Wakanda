@@ -40,10 +40,10 @@ export function PlayCard(props: {
   onChoose: (side: ChoiceSide) => void
 }) {
   const { card, lang, s, easy, calm, headingRef, onLean, onChoose } = props
-  const drag = useDrag({ calm, onLean, onCommit: onChoose })
+  const drag = useDrag({ calm: calm || easy, onLean, onCommit: onChoose })
   const text = card[lang]
   return (
-    <article className={`play colour-${card.colour}`} data-card={card.id} {...drag}>
+    <article className={`play card-face colour-${card.colour}`} data-card={card.id} {...drag}>
       <span className="stamp help" aria-hidden="true">
         {s.help}
       </span>

@@ -14,8 +14,8 @@ import { parseRoute, type Route } from './route'
 import { Start } from './Start'
 import { EMPTY_GAME, aim, gaugeValues, nextCard, play, repair, sequence, unplay, type ChoiceSide, type Gauges, type Mode } from './state'
 import { useDeltas } from './useDeltas'
-import { useSavedGame } from './useSavedGame'
 import { STRINGS } from './strings'
+import { useSavedGame } from './useSavedGame'
 import { GaugeStrip, Icon, Rail, describeEffects } from './ui'
 
 function useRoute(): Route {
@@ -143,20 +143,20 @@ export function Game({ content = CONTENT }: { content?: Content }) {
 
   const onStartScreen = route.name !== 'end' && !card
   const settingsPanel = (
-        <div className="settings" role="group" aria-label={s.settings}>
-          <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
-            {s.language}
-          </button>
-          <button type="button" aria-pressed={easy} onClick={() => setEasy(!easy)}>
-            {s.easy}
-          </button>
-          <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
-            {s.calm}
-          </button>
-          <button type="button" aria-pressed={sound} onClick={toggleSound}>
-            {s.sound}
-          </button>
-        </div>
+    <div className="settings" role="group" aria-label={s.settings}>
+      <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
+        {s.language}
+      </button>
+      <button type="button" aria-pressed={easy} onClick={() => setEasy(!easy)}>
+        {s.easy}
+      </button>
+      <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
+        {s.calm}
+      </button>
+      <button type="button" aria-pressed={sound} onClick={toggleSound}>
+        {s.sound}
+      </button>
+    </div>
   )
 
   // Arrows only move the focus to a side; they never commit.

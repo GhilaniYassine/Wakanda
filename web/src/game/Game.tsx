@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18n'
 import type { Content } from './content'
 import { CONTENT } from './data'
+import { Ending } from './Ending'
 import { PlayCard } from './PlayCard'
 import { Bloom, Crack } from './Result'
 import { parseRoute, type Route } from './route'
@@ -61,6 +62,11 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     const first = sequence(content, mode)[0]!
     go(`#/year/${first.year}`)
   }
+  const replay = () => {
+    setGame(EMPTY_GAME)
+    setFresh(null)
+    go('#/')
+  }
   const choose = (side: ChoiceSide) => {
     if (!card) return
     setGame(play(game, card.id, side))
@@ -74,9 +80,10 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     const gauge = content.safeguards.find((g) => g.id === safeguard)!.gauge
     setSaid({ good: s.goodAim, elsewhere: s.elsewhere, missed: s.missed }[aim(card, gauge)])
   }
+  const upcoming = nextCard(content, game, card?.id)
+  const nextLabel = upcoming ? s.next : s.toEnd
   const next = () => {
     setFresh(null)
-    const upcoming = nextCard(content, game, card?.id)
     go(upcoming ? `#/year/${upcoming.year}` : '#/2046')
   }
   const label = (side: ChoiceSide) =>
@@ -124,6 +131,9 @@ export function Game({ content = CONTENT }: { content?: Content }) {
         <a className="brand" href="#/">
           {s.name}
         </a>
+        <a className="button" href="#/2046" aria-current={route.name === 'end' ? 'page' : undefined}>
+          {s.my2046}
+        </a>
         <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
           {s.language}
         </button>
@@ -133,7 +143,9 @@ export function Game({ content = CONTENT }: { content?: Content }) {
         {said}
       </p>
 
-      {!card ? (
+      {route.name === 'end' ? (
+        <Ending content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onReplay={replay} />
+      ) : !card ? (
         <main>
           <div className="start">
             <div className="stack" aria-hidden="true">
@@ -176,7 +188,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
                     {s.other}
                   </button>
                   <button type="button" className="chunky help" onClick={next}>
-                    {s.next}
+                    {nextLabel}
                   </button>
                 </div>
               </>
@@ -199,7 +211,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
                     {s.change}
                   </button>
                   <button type="button" className="chunky" onClick={next}>
-                    {s.next}
+                    {nextLabel}
                   </button>
                 </div>
               </>

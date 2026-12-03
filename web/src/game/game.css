@@ -185,3 +185,25 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
 @keyframes split-left { from { transform: none; filter: none; } }
 @keyframes split-right { from { transform: none; filter: none; } }
 @keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } }
+
+/* Ending */
+.ending .year { text-align: center; }
+.ending h1 { text-align: center; }
+.planet { display: block; width: 100%; max-width: 420px; height: auto; margin: 12px auto; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.planet .sea { fill: var(--sky); }
+.planet .land { fill: var(--mint); }
+.planet .house { fill: var(--card); }
+.planet .window { fill: var(--grape); stroke-width: 2; }
+.planet .window.lit { fill: var(--sun); }
+.planet .link { stroke-dasharray: 2 7; stroke-width: 4; }
+.counts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; justify-content: center; }
+.counts li { border: 3px solid var(--ink); border-radius: 12px; background: var(--card); padding: 2px 12px; }
+.tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 8px; margin: 8px 0 4px; }
+.tile { display: flex; flex-direction: column; align-items: center; min-height: 100px; padding: 6px; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); text-decoration: none; font-weight: 800; }
+.tile .art { width: 48px; height: 48px; }
+.tile .mark { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 50%; background: var(--card); }
+.tile.new { background: var(--card); }
+.tile.helped .mark { background: var(--help); color: var(--on-dark); }
+.tile.harmed .mark, .tile.repaired .mark { background: var(--harm); color: var(--on-dark); }
+.tile.repaired .mark { border: 3px dashed var(--sun); }
+.closing { font-weight: 800; text-align: center; }

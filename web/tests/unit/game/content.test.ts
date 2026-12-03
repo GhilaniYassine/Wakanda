@@ -26,6 +26,20 @@ describe('content validator', () => {
   })
 
   type Raw = ReturnType<typeof rawFixture>
+  it('knows real from imagined, with a horizon ten years on for fiction', () => {
+    const parsed = parseContent(rawFixture())
+    if (!parsed.ok) throw new Error('fixture invalid')
+    expect(parsed.content.innovations.map((c) => [c.kind, c.horizonYear])).toEqual([['real', 2040], ['real', 2040], ['imagined', 2040]])
+  })
+
+  it('has one card for every year from 2006 to 2046 in the shipped file, imagined after 2026', () => {
+    expect(CONTENT.innovations.map((c) => c.year)).toEqual(Array.from({ length: 41 }, (_, i) => 2006 + i))
+    for (const card of CONTENT.innovations) {
+      expect(card.kind, card.id).toBe(card.year > 2026 ? 'imagined' : 'real')
+      if (card.kind === 'imagined') expect(card.horizonYear, card.id).toBe(card.year + 10)
+    }
+  })
+
   const cases: [string, (r: Raw) => void, RegExp][] = [
     ['a repeated id', (r) => { r.innovations[1]!.id = r.innovations[0]!.id }, /id: repeated/],
     ['a repeated year', (r) => { r.innovations[1]!.year = r.innovations[0]!.year }, /already has a card/],
@@ -33,9 +47,12 @@ describe('content validator', () => {
     ['a missing language field', (r) => { r.innovations[0]!.en.dilemma = '' }, /card "card-c"\.en\.dilemma: missing/],
     ['a text over its length', (r) => { r.innovations[0]!.fr.title = 'x'.repeat(61) }, /card "card-c"\.fr\.title: 61 characters/],
     ['an effect out of range', (r) => { r.innovations[0]!.effects.helpful.sharing = 4 }, /from -3 to 3/],
-    ['no source', (r) => { r.innovations[0]!.sources = [] }, /at least one entry/],
-    ['a checked source without https', (r) => { r.innovations[0]!.sources[0]!.url = 'http://example.org' }, /https/],
-    ['a script link', (r) => { Object.assign(r.innovations[0]!.sources[0]!, { url: 'javascript:alert(1)', status: 'a-verifier' }) }, /https/],
+    ['no source', (r) => { r.innovations[1]!.sources = [] }, /at least one entry/],
+    ['a checked source without https', (r) => { r.innovations[1]!.sources[0]!.url = 'http://example.org' }, /https/],
+    ['a script link', (r) => { Object.assign(r.innovations[1]!.sources[0]!, { url: 'javascript:alert(1)', status: 'a-verifier' }) }, /https/],
+    ['an imagined card with a source', (r) => { r.innovations[0]!.sources = r.innovations[1]!.sources }, /imagined card has none/],
+    ['an unknown kind', (r) => { Object.assign(r.innovations[0]!, { kind: 'dream' }) }, /kind: "real" or "imagined"/],
+    ['a horizon before the card', (r) => { Object.assign(r.innovations[0]!, { horizonYear: 2010 }) }, /horizonYear: a whole number after 2030/],
     ['no cards', (r) => { r.innovations = [] }, /at least one card/],
     ['a missing gauge', (r) => { r.gauges.pop() }, /exactly one "sharing"/],
     ['a wrong version', (r) => { r.schemaVersion = 2 }, /schemaVersion/],

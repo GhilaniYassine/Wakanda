@@ -152,6 +152,132 @@ const ART: Record<string, React.ReactNode> = {
       <path className="paper" d="M88 96h24v18h18v24h-18v18H88v-18H70v-24h18z" />
     </>
   ),
+  battery: (
+    <>
+      <rect x="45" y="44" width="110" height="144" rx="16" />
+      <rect x="78" y="22" width="44" height="22" rx="6" />
+      <path className="paper" d="M108 62l-36 56h26l-8 48 40-62h-28z" />
+    </>
+  ),
+  robot: (
+    <>
+      <rect x="40" y="52" width="120" height="94" rx="26" />
+      <circle cx="76" cy="94" r="13" className="paper" />
+      <circle cx="124" cy="94" r="13" className="paper" />
+      <path className="line" d="M76 122q24 18 48 0M100 52V28M62 146v36M138 146v36" />
+      <circle cx="100" cy="24" r="11" className="solid" />
+    </>
+  ),
+  drop: (
+    <>
+      <path d="M100 18c36 48 62 82 62 110a62 62 0 01-124 0c0-28 26-62 62-110z" />
+      <path className="line" d="M72 132q4 28 30 32" />
+      <circle cx="36" cy="52" r="10" className="paper" />
+      <circle cx="166" cy="60" r="14" className="paper" />
+    </>
+  ),
+  wave: (
+    <>
+      <path className="line" d="M100 150V60M100 110L66 78M100 96l34-32M66 78V48M134 64V36" />
+      <circle cx="100" cy="52" r="14" className="paper" />
+      <circle cx="66" cy="42" r="12" />
+      <circle cx="134" cy="32" r="12" />
+      <path className="line" d="M14 160q22-22 43 0t43 0 43 0 43 0M30 186q18-16 35 0t35 0 35 0 35 0" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="100" cy="106" r="76" />
+      <path className="line" d="M100 62v46l32 20M40 40L64 22M160 40l-24-18" />
+      <circle cx="100" cy="106" r="9" className="solid" />
+    </>
+  ),
+  watch: (
+    <>
+      <path className="paper" d="M70 54l8-40h44l8 40zM70 146l8 40h44l8-40z" />
+      <rect x="48" y="52" width="104" height="96" rx="28" />
+      <path className="line" d="M60 102h22l10-24 18 46 10-22h20" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="100" cy="84" r="38" className="paper" />
+      <path d="M100 14v20M100 134v14M30 84h20M150 84h20M50 34l14 14M150 34l-14 14M50 134l14-14M150 134l-14-14" />
+      <path className="line" d="M20 170q40-20 80 0t80 0" />
+    </>
+  ),
+  tower: (
+    <>
+      <path d="M58 186V40l42-26 42 26v146z" />
+      <path className="paper" d="M74 58h52v22H74zM74 100h52v22H74zM74 142h52v22H74z" />
+      <path className="line" d="M22 186h156M34 70c14-8 14 8 24 0M142 108c14-8 14 8 24 0" />
+    </>
+  ),
+  whale: (
+    <>
+      <path d="M22 112c0-62 112-62 138 0l26-32v62l-26-14c-34 52-138 46-138-16z" />
+      <circle cx="58" cy="100" r="7" className="solid" />
+      <path className="line" d="M28 128q30 18 62 2M70 58c-2-20-18-22-26-12M70 58c2-24 22-28 32-14" />
+    </>
+  ),
+  city: (
+    <>
+      <path d="M20 176V92h44v84M64 176V40h60v136M124 176V76h56v100" />
+      <path className="paper" d="M78 58h32v20H78zM78 96h32v20H78zM138 94h28v18h-28zM32 108h20v18H32z" />
+      <path className="line" d="M12 178h176" />
+    </>
+  ),
+  hourglass: (
+    <>
+      <path d="M52 24h96c0 44-34 54-34 76s34 32 34 76H52c0-44 34-54 34-76S52 68 52 24z" />
+      <path className="paper" d="M70 164c4-24 56-24 60 0z" />
+      <path d="M40 24h120M40 176h120" />
+    </>
+  ),
+  pod: (
+    <>
+      <ellipse cx="100" cy="96" rx="62" ry="76" />
+      <circle cx="106" cy="76" r="24" className="paper" />
+      <path className="paper" d="M82 106c-22 30 16 60 46 28 8-22-14-40-46-28z" />
+      <path className="line" d="M100 172v18M70 190h60" />
+    </>
+  ),
+  cloud: (
+    <>
+      <path d="M52 130a34 34 0 010-68c8-44 82-44 90-4a36 36 0 012 72z" />
+      <path className="line" d="M66 148l-10 26M102 148l-10 26M138 148l-10 26" />
+    </>
+  ),
+  goggles: (
+    <>
+      <rect x="18" y="62" width="164" height="76" rx="34" />
+      <circle cx="64" cy="100" r="20" className="paper" />
+      <circle cx="136" cy="100" r="20" className="paper" />
+      <path className="line" d="M18 100H6M182 100h12M60 40q40-24 80 0M72 168q28 16 56 0" />
+    </>
+  ),
+  ballot: (
+    <>
+      <path d="M30 96h140v86H30z" />
+      <path className="paper" d="M68 22h64v78H68z" />
+      <path className="line" d="M82 60l14 14 24-30M56 100h88" />
+    </>
+  ),
+  raft: (
+    <>
+      <path d="M44 118V72l30-26 30 26v46M114 118V86l22-20 22 20v32" />
+      <rect x="22" y="118" width="156" height="30" rx="15" className="paper" />
+      <path className="line" d="M12 170q22-18 44 0t44 0 44 0 44 0" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="100" cy="100" r="72" />
+      <path className="line" d="M28 100h144M100 28c36 36 36 108 0 144M100 28c-36 36-36 108 0 144" />
+      <circle cx="62" cy="62" r="13" className="paper" />
+      <circle cx="144" cy="124" r="17" className="paper" />
+    </>
+  ),
   pill: (
     <>
       <g transform="rotate(-40 100 100)">

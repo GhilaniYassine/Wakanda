@@ -1,12 +1,14 @@
 import { useState, type ReactNode, type Ref } from 'react'
 import { Artwork } from './Artwork'
 import { YEAR_END, type Content } from './content'
-import type { Mode } from './state'
+import type { Choices, Mode } from './state'
 import { fill, type Strings } from './strings'
-import { Icon } from './ui'
+import type { Lang } from '../i18n/dict'
+import { Icon, cardName, chipState } from './ui'
 
-export function Start(props: { content: Content; s: Strings; headingRef: Ref<HTMLHeadingElement>; saved: boolean; onStart: (mode: Mode) => void; onResume: () => void; children: ReactNode }) {
-  const { content, s, headingRef, saved, onStart, onResume, children } = props
+export function Start(props: { content: Content; lang: Lang; s: Strings; choices: Choices; headingRef: Ref<HTMLHeadingElement>; onStart: (mode: Mode) => void; onResume: () => void; children: ReactNode }) {
+  const { content, lang, s, choices, headingRef, onStart, onResume, children } = props
+  const saved = Object.keys(choices).length > 0
   // Starting again erases the saved game, so it takes a second press.
   const [confirming, setConfirming] = useState<Mode | null>(null)
   const button = (mode: Mode, label: string, className: string) => (
@@ -19,7 +21,7 @@ export function Start(props: { content: Content; s: Strings; headingRef: Ref<HTM
     </button>
   )
   const first = content.innovations[0]!
-  const last = content.innovations.at(-1)!
+  const last = content.innovations.findLast((c) => c.kind === 'real') ?? first
   return (
     <main>
       <div className="start">
@@ -53,6 +55,19 @@ export function Start(props: { content: Content; s: Strings; headingRef: Ref<HTM
         ) : null}
         {button('all', fill(s.playAll, { n: content.innovations.length }), saved ? '' : 'help')}
         {content.shortVisit.length > 0 ? button('short', fill(s.playShort, { n: content.shortVisit.length }), '') : null}
+        <details className="years">
+          <summary className="button">{s.pickYear}</summary>
+          {content.innovations.some((c) => c.kind === 'imagined') ? <p className="legend">{s.stripes}</p> : null}
+          <ul>
+            {content.innovations.map((c) => (
+              <li key={c.id}>
+                <a className={`chip ${chipState(choices[c.id])} ${c.kind}`} href={`#/year/${c.year}`} aria-label={cardName(s, lang, c, choices[c.id])}>
+                  {c.year}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
         {children}
       </div>
     </main>

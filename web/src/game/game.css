@@ -82,7 +82,7 @@ button[aria-pressed='true'], button[aria-expanded='true'] { background: var(--in
 .chip.repaired { border-style: dashed; border-width: 3px; border-color: var(--sun); }
 .chip[aria-current] { box-shadow: 0 0 0 3px var(--ink); }
 
-.gauges { flex: none; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); gap: 6px; font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+.gauges { flex: none; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(3.9rem, 1fr)); gap: 6px; font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
 .gauge { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .gname { display: flex; align-items: center; gap: 3px; white-space: nowrap; overflow: hidden; }
 .bar { position: relative; display: block; height: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); overflow: hidden; }
@@ -297,3 +297,15 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
   .start h1 { font-size: 1.7rem; }
   .dilemma { font-size: 1.15rem; }
 }
+
+/* Fiction: the ribbon's stripes mark every imagined year. */
+.chip.imagined, .tile.imagined { background-image: repeating-linear-gradient(45deg, var(--ink) 0 5px, var(--stripe) 5px 10px); background-size: 100% 7px; background-position: bottom; background-repeat: no-repeat; }
+.chip.imagined { padding-bottom: 6px; }
+.tile.imagined { padding-bottom: 12px; }
+.play .ribbon { display: flow-root; width: fit-content; max-width: 100%; margin: 4px 0; }
+.legend { font-size: 0.9rem; font-weight: 700; margin: 4px 0 8px; }
+.years { width: 100%; max-width: 380px; }
+.years summary { display: flex; align-items: center; justify-content: center; list-style: none; }
+.years ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-top: 8px; }
+.years .chip { width: 100%; }
+.years .legend { margin-top: 8px; }

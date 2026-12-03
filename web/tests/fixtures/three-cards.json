@@ -5,17 +5,17 @@
   "gauges": [
     {
       "id": "health",
-      "fr": "Santé",
+      "fr": "Sant\u00e9",
       "en": "Health"
     },
     {
       "id": "planet",
-      "fr": "Planète",
+      "fr": "Plan\u00e8te",
       "en": "Planet"
     },
     {
       "id": "freedom",
-      "fr": "Libertés",
+      "fr": "Libert\u00e9s",
       "en": "Freedom"
     },
     {
@@ -28,25 +28,25 @@
     {
       "id": "care",
       "gauge": "health",
-      "fr": "Protéger les personnes",
+      "fr": "Prot\u00e9ger les personnes",
       "en": "Protect people"
     },
     {
       "id": "limits",
       "gauge": "planet",
-      "fr": "Fixer des limites pour la planète",
+      "fr": "Fixer des limites pour la plan\u00e8te",
       "en": "Set limits for the planet"
     },
     {
       "id": "rules",
       "gauge": "freedom",
-      "fr": "Voter des règles et contrôler",
+      "fr": "Voter des r\u00e8gles et contr\u00f4ler",
       "en": "Pass rules and check them"
     },
     {
       "id": "access",
       "gauge": "sharing",
-      "fr": "Ouvrir à tout le monde",
+      "fr": "Ouvrir \u00e0 tout le monde",
       "en": "Open it to everyone"
     }
   ],
@@ -110,13 +110,8 @@
           "freedom": -2
         }
       },
-      "sources": [
-        {
-          "label": "Example",
-          "url": "https://example.org/3",
-          "status": "checked"
-        }
-      ]
+      "sources": [],
+      "kind": "imagined"
     },
     {
       "id": "card-a",

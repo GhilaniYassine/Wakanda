@@ -5,7 +5,7 @@ import { Artwork } from './Artwork'
 import { YEAR_END, type Content } from './content'
 import { counts, gaugeValues, headline, type Choices, type Gauges } from './state'
 import { fill, type Strings } from './strings'
-import { Fiction, GaugeStrip, Icon, chipLabel, chipState } from './ui'
+import { Fiction, GaugeStrip, Icon, cardName, chipState } from './ui'
 
 /** Green land follows planet, lit windows health, open gates freedom, linked houses sharing. */
 export function Planet({ values }: { values: Gauges }) {
@@ -88,6 +88,7 @@ export function Ending(props: { content: Content; lang: Lang; s: Strings; choice
           ))}
         </ul>
         <h2>{s.collection}</h2>
+        {content.innovations.some((c) => c.kind === 'imagined') ? <p className="legend">{s.stripes}</p> : null}
         <ul className="tiles">
           {content.innovations.map((c) => {
             const choice = choices[c.id]
@@ -95,8 +96,8 @@ export function Ending(props: { content: Content; lang: Lang; s: Strings; choice
               <li key={c.id}>
                 <a
                   href={`#/year/${c.year}`}
-                  className={`tile ${chipState(choice)} colour-${c.colour}`}
-                  aria-label={`${c.year}, ${c[lang].title}, ${chipLabel(s, choice)}`}
+                  className={`tile ${chipState(choice)} ${c.kind} colour-${c.colour}`}
+                  aria-label={cardName(s, lang, c, choice)}
                 >
                   <Artwork art={c.artwork} />
                   <span>{c.year}</span>

@@ -35,6 +35,10 @@ export interface Source {
 export interface Card {
   id: string
   year: number
+  /** "imagined" cards are fiction: no sources, and every screen says so. */
+  kind: 'real' | 'imagined'
+  /** The year this card's two predictions speak about. */
+  horizonYear: number
   colour: Colour
   artwork: string
   fr: CardText
@@ -167,7 +171,14 @@ export function parseContent(raw: unknown): Parsed {
     else if (years.has(year)) errors.push(`${where}.year: ${year} already has a card`)
     years.add(year)
 
-    const sources = list(c.sources, `${where}.sources`).map((s, j): Source => {
+    if (c.kind !== undefined && c.kind !== 'real' && c.kind !== 'imagined') errors.push(`${where}.kind: "real" or "imagined"`)
+    const kind = c.kind === 'imagined' ? 'imagined' : 'real'
+    if (c.horizonYear !== undefined && !(typeof c.horizonYear === 'number' && Number.isInteger(c.horizonYear) && c.horizonYear > year))
+      errors.push(`${where}.horizonYear: a whole number after ${year}`)
+    // Ten years on for fiction; the file's horizon for what already happened.
+    const cardHorizon = typeof c.horizonYear === 'number' ? c.horizonYear : kind === 'imagined' ? year + 10 : Number(horizonYear)
+
+    const sources = (kind === 'imagined' && c.sources === undefined ? [] : list(c.sources, `${where}.sources`)).map((s, j): Source => {
       const at = `${where}.sources[${j}]`
       const src = obj(s, at)
       const url = typeof src.url === 'string' ? src.url : ''
@@ -180,12 +191,15 @@ export function parseContent(raw: unknown): Parsed {
       if (status === 'a-verifier') warnings.push(`${where}: source to verify: ${label}`)
       return { label, url, status }
     })
-    if (sources.length === 0) errors.push(`${where}.sources: at least one entry`)
+    if (kind === 'real' && sources.length === 0) errors.push(`${where}.sources: at least one entry`)
+    if (kind === 'imagined' && sources.length > 0) errors.push(`${where}.sources: an imagined card has none`)
 
     const fx = obj(c.effects, `${where}.effects`)
     return {
       id,
       year,
+      kind,
+      horizonYear: cardHorizon,
       colour: isColour(c.colour) ? c.colour : COLOURS[i % COLOURS.length]!,
       artwork: typeof c.artwork === 'string' ? c.artwork : 'generic',
       fr: block(c.fr, `${where}.fr`),

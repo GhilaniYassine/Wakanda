@@ -92,6 +92,11 @@ export function chipLabel(s: Strings, choice: Choice | undefined): string {
   return { new: s.chipNew, helped: s.chipHelped, harmed: s.chipHarmed, repaired: s.chipRepaired }[chipState(choice)]
 }
 
+/** "2030, title, not played yet", plus "imagined" for fiction. */
+export function cardName(s: Strings, lang: Lang, card: Card, choice: Choice | undefined): string {
+  return [card.year, card[lang].title, card.kind === 'imagined' ? s.imaginedTag : null, chipLabel(s, choice)].filter(Boolean).join(', ')
+}
+
 export function Rail(props: { content: Content; lang: Lang; s: Strings; choices: Choices; current?: Card }) {
   const { content, lang, s, choices, current } = props
   const active = useRef<HTMLAnchorElement>(null)
@@ -106,9 +111,9 @@ export function Rail(props: { content: Content; lang: Lang; s: Strings; choices:
           <li key={c.id}>
             <a
               href={`#/year/${c.year}`}
-              className={`chip ${chipState(choices[c.id])}`}
+              className={`chip ${chipState(choices[c.id])} ${c.kind}`}
               aria-current={current?.id === c.id ? 'page' : undefined}
-              aria-label={`${c.year}, ${c[lang].title}, ${chipLabel(s, choices[c.id])}`}
+              aria-label={cardName(s, lang, c, choices[c.id])}
               ref={current?.id === c.id ? active : undefined}
             >
               {c.year}

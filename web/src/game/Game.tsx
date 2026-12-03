@@ -208,7 +208,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       {route.name === 'end' ? (
         <Ending content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onReplay={replay} />
       ) : !card ? (
-        <Start content={content} s={s} headingRef={heading} saved={Object.keys(game.choices).length > 0} onStart={start} onResume={resume}>
+        <Start content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onStart={start} onResume={resume}>
           {settingsPanel}
         </Start>
       ) : (

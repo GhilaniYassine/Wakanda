@@ -17,10 +17,10 @@ interface Props {
   headingRef: Ref<HTMLHeadingElement>
 }
 
-function Prediction({ content, s, lang, text, ref }: Pick<Props, 'content' | 's' | 'lang'> & { text: string; ref?: Ref<HTMLDivElement> }) {
+function Prediction({ card, s, lang, text, ref }: Pick<Props, 'card' | 's' | 'lang'> & { text: string; ref?: Ref<HTMLDivElement> }) {
   return (
     <div className="panel prediction" ref={ref} tabIndex={-1} lang={lang}>
-      <h2>{fill(s.inYear, { year: content.horizonYear })}</h2>
+      <h2>{fill(s.inYear, { year: card.horizonYear })}</h2>
       <p>{text}</p>
     </div>
   )
@@ -46,6 +46,7 @@ export function Bloom({ content, card, lang, s, easy, headingRef }: Props) {
       </h1>
       <p className="about">
         {card.year}, {card[lang].title}
+        {card.kind === 'imagined' ? ` (${s.imaginedTag})` : ''}
       </p>
       <div className={`grown colour-${card.colour}`}>
         <Artwork art={card.artwork} />
@@ -58,7 +59,7 @@ export function Bloom({ content, card, lang, s, easy, headingRef }: Props) {
         ))}
       </ul>
       {moments.length < all.length ? <More s={s} onClick={() => setMore(true)} /> : null}
-      <Prediction content={content} s={s} lang={lang} text={card[lang].helpful.prediction} />
+      <Prediction card={card} s={s} lang={lang} text={card[lang].helpful.prediction} />
       <p className="changes">{describeEffects(content, lang, s, card.effects.helpful)}</p>
       <Sources card={card} s={s} />
     </div>
@@ -98,6 +99,7 @@ export function Crack(props: Props & { choice: Extract<Choice, { side: 'harm' }>
       </h1>
       <p className="about">
         {card.year}, {card[lang].title}
+        {card.kind === 'imagined' ? ` (${s.imaginedTag})` : ''}
       </p>
       <div className={fixed ? 'broken healed' : 'broken'} aria-hidden="true">
         {['left', 'right'].map((half) => (
@@ -136,7 +138,7 @@ export function Crack(props: Props & { choice: Extract<Choice, { side: 'harm' }>
               }}
             />
           ) : null}
-          <Prediction content={content} s={s} lang={lang} text={harm.prediction} ref={prediction} />
+          <Prediction card={card} s={s} lang={lang} text={harm.prediction} ref={prediction} />
           <p className="changes">{describeEffects(content, lang, s, card.effects.harmful)}</p>
           {fixed ? (
             <div className="panel verdict" ref={healed} tabIndex={-1}>

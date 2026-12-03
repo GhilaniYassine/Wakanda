@@ -7,6 +7,7 @@ import type { Strings } from './strings'
 import { useDrag } from './useDrag'
 
 export function Sources({ card, s }: { card: Card; s: Strings }) {
+  if (card.sources.length === 0) return null
   return (
     <details className="sources">
       <summary>{s.sources}</summary>
@@ -51,10 +52,11 @@ export function PlayCard(props: {
       </span>
       <Artwork art={card.artwork} />
       <p className="year">{card.year}</p>
+      {card.kind === 'imagined' ? <p className="ribbon">{s.fiction}</p> : null}
       <h1 tabIndex={-1} ref={headingRef}>
         {text.title}
       </h1>
-      <h2 className="small">{s.happened}</h2>
+      <h2 className="small">{card.kind === 'imagined' ? s.weImagine : s.happened}</h2>
       <p>{easy ? (text.easy ?? text.happened) : text.happened}</p>
       <p className="dilemma">{text.dilemma}</p>
       <p className="hint">{s.dragHint}</p>

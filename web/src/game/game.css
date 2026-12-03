@@ -217,3 +217,16 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
 .calm, .calm * { transition: none !important; animation: none !important; }
 .calm .play, .calm .scroll, .calm .start { animation: fade 0.15s !important; }
 .calm .chunky:active { transform: none; }
+
+/* Short landscape: gauges move beside the card so the card keeps its height. */
+@media (max-height: 500px) and (min-width: 640px) {
+  .game.with-gauges { max-width: 900px; display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr); column-gap: 14px; }
+  .game.with-gauges > * { grid-column: 1 / -1; }
+  .game.with-gauges > .gauges { grid-column: 1; grid-row: 5; align-self: center; display: flex; flex-direction: column; gap: 4px; }
+  .game.with-gauges > main { grid-column: 2; grid-row: 5; min-height: 0; }
+  .game.with-gauges > .provisional { position: absolute; top: 12px; left: 45%; }
+  .game .play { padding: 8px 14px; }
+  .game .play .year { font-size: 2.2rem; }
+  .game .play .art { width: 80px; }
+  .game .chunky { min-height: 52px; }
+}

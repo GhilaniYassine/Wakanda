@@ -70,3 +70,10 @@ test('a saved game survives a reload', async ({ page }) => {
   await page.goto('./#/')
   await expect(page.getByRole('button', { name: 'Reprendre' })).toBeVisible()
 })
+
+test('in phone landscape the card keeps room and the choices stay on screen', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await openCard(page, 0)
+  expect((await page.locator('.play').boundingBox())!.height).toBeGreaterThan(150)
+  for (const side of ['help', 'harm']) await expect(page.locator(`button[data-side="${side}"]`)).toBeInViewport({ ratio: 1 })
+})

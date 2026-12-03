@@ -1,4 +1,5 @@
 // Small parts shared by the screens.
+import { useEffect, useRef } from 'react'
 import { GAUGE_IDS, type Card, type Content, type Effects, type GaugeId } from './content'
 import type { Lang } from '../i18n/dict'
 import type { Choice, Choices, Gauges } from './state'
@@ -93,6 +94,11 @@ export function chipLabel(s: Strings, choice: Choice | undefined): string {
 
 export function Rail(props: { content: Content; lang: Lang; s: Strings; choices: Choices; current?: Card }) {
   const { content, lang, s, choices, current } = props
+  const active = useRef<HTMLAnchorElement>(null)
+  // Centre the current year when the card changes, not on every render, so scrolling by hand holds.
+  useEffect(() => {
+    active.current?.scrollIntoView?.({ block: 'nearest', inline: 'center' })
+  }, [current?.id])
   return (
     <nav className="rail" aria-label={s.years}>
       <ul>
@@ -103,7 +109,7 @@ export function Rail(props: { content: Content; lang: Lang; s: Strings; choices:
               className={`chip ${chipState(choices[c.id])}`}
               aria-current={current?.id === c.id ? 'page' : undefined}
               aria-label={`${c.year}, ${c[lang].title}, ${chipLabel(s, choices[c.id])}`}
-              ref={current?.id === c.id ? (el) => el?.scrollIntoView?.({ block: 'nearest', inline: 'center' }) : undefined}
+              ref={current?.id === c.id ? active : undefined}
             >
               {c.year}
               {choices[c.id] ? <Icon name={choices[c.id]!.side} /> : null}

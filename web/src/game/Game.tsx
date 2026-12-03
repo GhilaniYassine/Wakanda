@@ -197,7 +197,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
               </>
             ) : choice.side === 'help' ? (
               <>
-                {fresh === card.id && !calm && !easy ? <Confetti key={card.id} /> : null}
+                {fresh === card.id && !calm && !easy ? <Confetti /> : null}
                 <Bloom key={card.id} content={content} card={card} lang={lang} s={s} easy={easy} headingRef={heading} />
                 <div className="choices">
                   <button type="button" className="chunky" onClick={() => choose('harm')}>

@@ -66,13 +66,14 @@ export function Game({ content = CONTENT }: { content?: Content }) {
 
   const card = route.name === 'year' ? content.innovations.find((c) => c.year === route.year) : undefined
   const choice = card ? game.choices[card.id] : undefined
-  const values = gaugeValues(content, game.choices)
+  const visit = sequence(content, game.mode).length
+  const values = gaugeValues(content, game.choices, visit)
   const deltas = useDeltas(values)
   // The card chosen on this visit reveals its harm step by step.
   const [fresh, setFresh] = useState<string | null>(null)
   const ghost = useMemo<Gauges | null>(
-    () => (card && preview && !choice ? gaugeValues(content, play(game, card.id, preview).choices) : null),
-    [content, card, preview, choice, game],
+    () => (card && preview && !choice ? gaugeValues(content, play(game, card.id, preview).choices, visit) : null),
+    [content, card, preview, choice, game, visit],
   )
 
   // Moving to another screen moves the focus to its heading. The first render does not.
@@ -206,7 +207,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       </p>
 
       {route.name === 'end' ? (
-        <Ending content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onReplay={replay} />
+        <Ending content={content} lang={lang} s={s} choices={game.choices} visit={visit} headingRef={heading} onReplay={replay} />
       ) : !card ? (
         <Start content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onStart={start} onResume={resume}>
           {settingsPanel}

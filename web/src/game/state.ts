@@ -41,7 +41,8 @@ function cardSum(content: Content, card: Card, choice: Choice): Gauges {
   return sum
 }
 
-export function gaugeValues(content: Content, choices: Choices): Gauges {
+/** `visit` is the number of cards in the visit, so a short visit moves the world as much as a full one. */
+export function gaugeValues(content: Content, choices: Choices, visit = content.innovations.length): Gauges {
   const total: Gauges = { health: 0, planet: 0, freedom: 0, sharing: 0 }
   for (const card of content.innovations) {
     const choice = choices[card.id]
@@ -49,7 +50,7 @@ export function gaugeValues(content: Content, choices: Choices): Gauges {
     const sum = cardSum(content, card, choice)
     for (const g of GAUGE_IDS) total[g] += sum[g]
   }
-  const scale = 42 / content.innovations.length
+  const scale = 42 / visit
   const values: Gauges = { health: 0, planet: 0, freedom: 0, sharing: 0 }
   for (const g of GAUGE_IDS) values[g] = Math.round(Math.min(100, Math.max(0, 50 + scale * total[g])))
   return values

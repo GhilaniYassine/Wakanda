@@ -40,11 +40,11 @@ export function Planet({ values }: { values: Gauges }) {
   )
 }
 
-export function Ending(props: { content: Content; lang: Lang; s: Strings; choices: Choices; headingRef: Ref<HTMLHeadingElement>; onReplay: () => void }) {
+export function Ending(props: { content: Content; lang: Lang; s: Strings; choices: Choices; visit: number; headingRef: Ref<HTMLHeadingElement>; onReplay: () => void }) {
   const { content, lang, s, choices, headingRef, onReplay } = props
   const [confirming, setConfirming] = useState(false)
   const tally = counts(content, choices)
-  const values = gaugeValues(content, choices)
+  const values = gaugeValues(content, choices, props.visit)
   const result = headline(values, content.innovations.length - tally.left)
   const title =
     result.kind === 'none'

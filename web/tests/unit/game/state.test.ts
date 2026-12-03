@@ -75,3 +75,9 @@ describe('saved game', () => {
     expect(restore(content, saved).choices).toEqual({ 'card-b': { side: 'harm' } })
   })
 })
+
+it('a short visit moves the gauges as far as a full one', () => {
+  const one = play(EMPTY_GAME, 'card-a', 'help').choices
+  expect(gaugeValues(content, one, 1).health).toBeGreaterThanOrEqual(gaugeValues(content, one).health)
+  expect(gaugeValues(content, one, content.innovations.length)).toEqual(gaugeValues(content, one))
+})

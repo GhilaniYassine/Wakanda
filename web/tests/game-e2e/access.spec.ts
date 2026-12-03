@@ -77,3 +77,14 @@ test('in phone landscape the card keeps room and the choices stay on screen', as
   expect((await page.locator('.play').boundingBox())!.height).toBeGreaterThan(150)
   for (const side of ['help', 'harm']) await expect(page.locator(`button[data-side="${side}"]`)).toBeInViewport({ ratio: 1 })
 })
+
+test('with text at 200 % nothing spills sideways and both choices stay on screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openCard(page, 0)
+  await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
+  const spills = await page.evaluate(() =>
+    ['.game', '.gname', '.chunky'].flatMap((q) => [...document.querySelectorAll(q)].filter((e) => e.scrollWidth > e.clientWidth + 1).map(() => q)),
+  )
+  expect(spills).toEqual([])
+  for (const side of ['help', 'harm']) await expect(page.locator(`button[data-side="${side}"]`)).toBeInViewport({ ratio: 1 })
+})

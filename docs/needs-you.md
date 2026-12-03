@@ -1,5 +1,16 @@
 # Needs you
 
+## Whole card and pixel background (2026-12-03, evening)
+
+| # | Question | Options | Recommendation | Blocks | Status |
+|---|---|---|---|---|---|
+| N | Review, merge and redeploy before the freeze (Friday 08:01). Nothing was merged or deployed. As in item A, the work is in the `Wakanda` repository, not in `apps/<name>-build/` | merge and deploy; change; skip | Try it on a real phone, then merge and deploy | the public site | open |
+| O | "donesn mathc in the background" was unclear. It was read as: the cards must stand out from the background, so the art is pale and keeps ink outlines on top | keep; say what was meant | Keep if cards read well on the projector | nothing | decided, flagged |
+| P | To stay whole on narrow screens the card shrinks while dragged (to about three quarters on a 390 px phone) and moves only a little. The release distance is unchanged | keep; no shrink and let it leave the screen | Keep | nothing | decided, flagged |
+| Q | A dragged or departing card passes over the gauges, rail and buttons, so on desktop a left drag hides the gauge preview while it covers it | keep; draw the gauges above the card | Keep: the whole card was asked for | nothing | decided, flagged |
+| R | Easy reading keeps a plain page without the art, and now also keeps the card still | keep; show the art | Keep | nothing | decided, flagged |
+| S | "Mario 64 style" was taken as a mood only: original pixel hills, clouds, blocks, twinkles, trees and flowers, no Nintendo character, logo or asset. The art is in `web/scripts/gen-background.mjs` | keep; adjust colours or shapes | Keep | nothing | decided, flagged |
+
 ## Two-faces game (2026-12-03)
 
 | # | Question | Options | Recommendation | Blocks | Status |

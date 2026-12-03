@@ -1,5 +1,25 @@
 # Needs you
 
+## Two-faces game (2026-12-03)
+
+| # | Question | Options | Recommendation | Blocks | Status |
+|---|---|---|---|---|---|
+| A | Review and merge. This work is in the `Wakanda` repository on a relayed instruction, not in `apps/<name>-build/` as Franky's definition says. The pull request also carries the earlier unmerged restyle | merge; change; close | Review, try on a phone, then merge | `main` | open |
+| B | Your innovation PDF did not arrive. All 41 cards are placeholder text and the "Contenu provisoire" ribbon shows | send the file; keep | Send it; follow `design/v2/data-schema.md` | real content | open |
+| C | The 2023 card is now the weight-loss medicines (GLP-1). The suggested GPT-4 repeats the 2017 Transformer card (writing AIs, made-up advice, drowned voices) | keep; GPT-4 instead; another | Keep. A swap only edits the content file. The fact names one product (Zepbound) and the scenes touch body image: read them | nothing | decided, flagged |
+| D | You mentioned "2033" and we could not tell what you meant. Nothing was changed for it specifically; 2033 has an imagined card like every future year | tell us | Say what 2033 should be | the 2033 wish | open |
+| E | 2027 to 2046 (20 imagined cards, FR and EN, effects) were written by Franky | edit; replace; keep | A person reads them all | publication | open |
+| F | Prediction horizon: real cards speak about 2036 (design default), imagined cards about their year + 10 (up to 2056) | keep; ten years after each real invention | Keep: those dates are already past | nothing | decided, flagged |
+| G | The ending is "your 2046", reached after the 2046 card | keep; set it later, for example 2056 | Keep | nothing | decided, flagged |
+| H | Gauges follow the design formula (42 / number of cards). With 41 cards one choice moves a gauge by only 1 to 3 points, and the 6-card short visit almost always ends on "A 2046 still to build" | keep; divide by the cards of the visit; larger scale | Divide by the cards of the visit (one function, `gaugeValues`) | how much a short visit feels | open |
+| I | Choices Franky made beyond the design: `kind` and `horizonYear` fields; short visit of 6 cards including 3 imagined; "Go to a year" on the start screen; settings under the start buttons; a second press before a new game erases a save; "See the other side" switches the choice to the dark side | keep; change | Keep | nothing | decided, flagged |
+| J | May the old museum (components, styles, tests, `backend/`, `supabase/`) be deleted? | yes; no | Yes, after merge; Git keeps it | repository tidiness | open |
+| K | Deployment: redeploy the Vercel project yourself. The build now fails if the content file is invalid | deploy; wait | Deploy after merge | the public site | open |
+| L | Not tested: real phone, projector, screen reader, other browsers. French and English not reviewed by a person. Placeholder sources are mostly Wikipedia, one is "to be verified", and pages were read through an automated summary | check | Check before the jury | any accessibility or accuracy claim | open |
+| M | One commit (`5c76e30`) was pushed with a failing unit test; the next fix commit repairs it. History was not rewritten | keep | Keep | nothing | flagged |
+
+## Earlier museum
+
 Open items first. The owner's one-time steps are in `../README.md` (it replaces the Next.js-era variable and root directory notes of the design's `needs-you.md`).
 
 | # | Question | Options | Recommendation | Blocks | Status |

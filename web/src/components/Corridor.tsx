@@ -15,6 +15,7 @@ import {
 import type { ExhibitId } from '../content/types'
 import { YEAR_MAX, YEAR_MIN } from '../design/era'
 import { Badge } from './Badge'
+import { Emblem } from './Emblem'
 import { useServices } from '../services/Services'
 
 interface Props {
@@ -62,7 +63,7 @@ export function Corridor({ year, onYear, onOpen, kept, focusId, onFocusStop, tou
   const style = { '--lx': `${lampX}px`, '--ly': `${LAMP_Y}px`, width: STAGE_WIDTH, height: STAGE_HEIGHT } as CSSProperties
 
   return (
-    <section className="corridor" aria-labelledby="corridor-title">
+    <section className="corridor" aria-labelledby="corridor-title" data-year={shownYear}>
       <h2 id="corridor-title" className="sr-only">
         {t('corridorLabel')}
       </h2>
@@ -86,7 +87,14 @@ export function Corridor({ year, onYear, onOpen, kept, focusId, onFocusStop, tou
       </div>
       <div className="stage-scroll" ref={scroller}>
         <div className="stage" style={style} onPointerMove={onPointerMove} role="group" aria-label={t('corridorLabel')}>
+          <div className="horizon" aria-hidden="true" />
+          <svg className="constellation" width={STAGE_WIDTH} height={STAGE_HEIGHT} aria-hidden="true">
+            <polyline points={places.map((p) => `${p.x},${LANE_TOP + p.lane * LANE_HEIGHT + 40}`).join(' ')} />
+          </svg>
           <div className="floor" />
+          {Array.from({ length: 9 }, (_, i) => YEAR_MIN + i * 5).map((y) => (
+            <span key={y} className="tick" style={{ left: xOfYear(y) }} data-y={y} aria-hidden="true" />
+          ))}
           {EXHIBITS.map((e) => {
             const place = places.find((p) => p.id === e.id)!
             const lit = isLit(e.year, year) || focusId === e.id
@@ -106,7 +114,11 @@ export function Corridor({ year, onYear, onOpen, kept, focusId, onFocusStop, tou
                 }}
                 onBlur={() => onFocusStop(null)}
               >
-                <span className="orb">{e.year}</span> <small>{e[lang].title}</small>{' '}
+                <span className="orb">
+                  <Emblem id={e.id} />
+                  <span className="when">{e.year}</span>
+                </span>{' '}
+                <small>{e[lang].title}</small>{' '}
                 <Badge kind={e.kind} short />
                 {counts ? (
                   <span className="kept-by">

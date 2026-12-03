@@ -5,6 +5,7 @@ import { splitPlaque } from '../content/plaque'
 import type { ExhibitId } from '../content/types'
 import { currentGap, gapCount, isComplete, type Action, type MuseumState } from '../museum'
 import { Badge } from './Badge'
+import { Emblem } from './Emblem'
 import { Lune } from './Lune'
 import { useSound } from '../sound/SoundProvider'
 
@@ -75,8 +76,19 @@ export function ExhibitDialog({ id, state, dispatch, onClose, machine, startFlip
   const wrong = last !== null && !lastRight
 
   return (
-    <dialog ref={dialog} className="exhibit" aria-labelledby="exhibit-title" onClose={onClose}>
-      <div className="card">
+    <dialog ref={dialog} className={e.kind === 'fiction' ? 'exhibit fic' : 'exhibit'} aria-labelledby="exhibit-title" onClose={onClose}>
+      <div className={flipped ? 'card flipped' : 'card'}>
+        <div className="hero" data-year={e.year} aria-hidden="true">
+          <div className="halo" />
+          <Emblem id={id} />
+          {isKept ? (
+            <div className="sparks">
+              {Array.from({ length: 18 }, (_, i) => (
+                <i key={i} style={{ rotate: `${i * 20}deg` }} />
+              ))}
+            </div>
+          ) : null}
+        </div>
         <Badge kind={e.kind} />
         <h3 id="exhibit-title">
           {e.year} · {text.title}

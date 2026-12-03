@@ -1,12 +1,12 @@
 import { YEAR_MAX, YEAR_MIN } from '../design/era'
 import type { Exhibit, ExhibitId } from './types'
 
-export const STAGE_WIDTH = 1800
-export const STAGE_PAD = 60
-export const NODE_WIDTH = 124
+export const STAGE_WIDTH = 2200
+export const STAGE_PAD = 80
+export const NODE_WIDTH = 150
 export const LANES = 3
-export const LANE_HEIGHT = 120
-export const LANE_TOP = 14
+export const LANE_HEIGHT = 168
+export const LANE_TOP = 20
 export const STAGE_HEIGHT = LANE_TOP + LANES * LANE_HEIGHT + 50
 export const LAMP_Y = STAGE_HEIGHT - 16
 export const LIT_YEARS = 3

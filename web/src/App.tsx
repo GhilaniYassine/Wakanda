@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react'
 import { Corridor } from './components/Corridor'
+import { Cosmos } from './components/Cosmos'
 import { AtelierMachine } from './components/AtelierMachine'
 import { DartMachine } from './components/DartMachine'
 import { ExhibitDialog } from './components/ExhibitDialog'
@@ -176,6 +177,7 @@ function Museum() {
       <a className="skip" href="#main">
         {t('skip')}
       </a>
+      <Cosmos year={year} easy={easy} />
       <Header seconds={seconds} easy={easy} onEasy={() => setEasy(!easy)} />
       <main id="main" tabIndex={-1}>
         <ServiceBar />
@@ -183,6 +185,11 @@ function Museum() {
           <Intro onEnter={() => setEntered(true)} />
         ) : (
           <div id="hall">
+            <div className="memory" aria-hidden="true">
+              {Array.from({ length: 12 }, (_, i) => (
+                <i key={i} className={i < museum.kept.length ? 'on' : undefined} />
+              ))}
+            </div>
             <TourBar active={tourId} onStart={startTour} onFree={() => setTourId(null)} />
             <div className="tours">
               <button type="button" className="tog" onClick={() => setView(view === 'corridor' ? 'list' : 'corridor')}>

@@ -237,3 +237,11 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
 .stamp { position: absolute; top: 40%; left: 50%; transform: translateX(-50%) rotate(-6deg); z-index: 2; pointer-events: none; white-space: nowrap; padding: 8px 16px; border: 4px solid var(--ink); border-radius: 14px; font-weight: 900; font-size: 1.4rem; }
 .stamp.help { background: var(--help-soft); opacity: var(--lean-help, 0); }
 .stamp.harm { background: var(--harm-soft); opacity: var(--lean-harm, 0); }
+
+/* Confetti: one burst, gone in under two seconds. */
+.confetti { position: fixed; left: 50%; top: 52%; width: 0; height: 0; z-index: 4; pointer-events: none; }
+.confetti i { position: absolute; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; animation: burst 1.3s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+.confetti i:nth-child(3n) { border-radius: 3px; height: 20px; width: 10px; }
+.game.harmed .bar i { transition: width 1.4s ease-in-out; }
+@keyframes burst { from { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(280deg); } }
+.calm.harmed .bar i { transition: none; }

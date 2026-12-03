@@ -71,3 +71,19 @@ describe('results', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'FR title 2' })).toHaveFocus()
   })
 })
+
+describe('confetti', () => {
+  beforeEach(() => window.localStorage.clear())
+
+  it('bursts for the helpful side only, and not when motion is calm', async () => {
+    const user = mount()
+    await user.click(screen.getByRole('button', { name: /^La face sombre/ }))
+    expect(document.querySelector('.confetti')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Changer mon choix' }))
+    await user.click(screen.getByRole('button', { name: /^Aider/ }))
+    expect(document.querySelector('.confetti')).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Réglages' }))
+    await user.click(screen.getByRole('button', { name: 'Animations calmes' }))
+    expect(document.querySelector('.confetti')).toBeNull()
+  })
+})

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { prefersMoreContrast, watchMoreContrast } from '../design/prefs'
 import { useI18n } from '../i18n/I18n'
+import { Confetti } from './Confetti'
 import type { Content } from './content'
 import { CONTENT } from './data'
 import { Ending } from './Ending'
@@ -196,6 +197,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
               </>
             ) : choice.side === 'help' ? (
               <>
+                {fresh === card.id && !calm && !easy ? <Confetti key={card.id} /> : null}
                 <Bloom key={card.id} content={content} card={card} lang={lang} s={s} easy={easy} headingRef={heading} />
                 <div className="choices">
                   <button type="button" className="chunky" onClick={() => choose('harm')}>

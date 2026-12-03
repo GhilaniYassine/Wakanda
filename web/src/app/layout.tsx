@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import '../design/tokens.css'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/outfit'
 import '../styles.css'
+import '../immersive.css'
 
 export const metadata: Metadata = {
   title: 'Musée de la Dernière Minute',

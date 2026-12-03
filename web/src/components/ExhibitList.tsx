@@ -3,6 +3,7 @@ import { EXHIBITS } from '../content/exhibits'
 import { splitPlaque } from '../content/plaque'
 import type { ExhibitId } from '../content/types'
 import { Badge } from './Badge'
+import { Emblem } from './Emblem'
 
 // The same twelve exhibits as the corridor, in order of year, as plain text.
 // The full plaque is written out with the right words so it can be read without playing.
@@ -25,8 +26,9 @@ export function ExhibitList({ onOpen, kept, tourStops = [] }: Props) {
             .map((p) => (p.kind === 'text' ? p.text : (text.options[p.gap]?.[e.correct[p.gap] ?? 0] ?? '')))
             .join('')
           return (
-            <li key={e.id} data-id={e.id}>
+            <li key={e.id} data-id={e.id} className={e.kind === 'fiction' ? 'fic' : undefined}>
               <article aria-labelledby={`l-${e.id}`}>
+                <Emblem id={e.id} />
                 <h3 id={`l-${e.id}`}>
                   {e.year} · {text.title}
                 </h3>

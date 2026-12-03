@@ -47,7 +47,7 @@ test('keeps a stop, copies the link, replays it in a fresh browser, and sends no
   for (const r of requests) {
     expect(r.method).toBe('GET')
     expect(r.url.startsWith('http://127.0.0.1:4173/')).toBe(true)
-    expect(['document', 'script', 'stylesheet', 'image', 'other']).toContain(r.type)
+    expect(['document', 'script', 'stylesheet', 'font', 'image', 'other']).toContain(r.type)
   }
   await context.close()
   await other.close()

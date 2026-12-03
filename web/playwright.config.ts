@@ -3,7 +3,8 @@ import { defineConfig } from '@playwright/test'
 const PORT = 4173
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  // tests/e2e covers the replaced museum screens. It is kept on disk, retired from the run.
+  testDir: './tests/game-e2e',
   timeout: 30_000,
   fullyParallel: true,
   reporter: [['list']],

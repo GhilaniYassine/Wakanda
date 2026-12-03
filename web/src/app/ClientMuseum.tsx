@@ -2,17 +2,14 @@
 
 import dynamic from 'next/dynamic'
 import { I18nProvider } from '../i18n/I18n'
-import { ServicesProvider } from '../services/Services'
 
-// The museum reads the URL fragment and media queries on its first render, so it is client only.
-const App = dynamic(() => import('../App').then((m) => m.App), { ssr: false })
+// The game reads the URL fragment, the saved game and media queries on its first render, so it is client only.
+const Game = dynamic(() => import('../game/Game').then((m) => m.Game), { ssr: false })
 
 export function ClientMuseum() {
   return (
     <I18nProvider>
-      <ServicesProvider>
-        <App />
-      </ServicesProvider>
+      <Game />
     </I18nProvider>
   )
 }

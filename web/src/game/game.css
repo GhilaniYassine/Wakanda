@@ -1,0 +1,153 @@
+/* "Deux faces": paper table, ink outlines, flat colours. See design/v2/design-system.md. */
+:root {
+  --paper: #fff8ec;
+  --card: #ffffff;
+  --ink: #1b1340;
+  --help: #0b7a4b;
+  --help-soft: #d6f7e4;
+  --harm: #b81d45;
+  --harm-soft: #e9e4ee;
+  --focus: #2438ff;
+  --on-dark: #ffffff;
+  --stripe: #35296a;
+  --sun: #ffc933;
+  --coral: #ff8a70;
+  --sky: #6cc8ff;
+  --mint: #5fe0a8;
+  --grape: #c3a6ff;
+  --pink: #ff9ed1;
+  --lime: #c8ee52;
+  --tangerine: #ffa94d;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 1.125rem/1.5 'Outfit Variable', system-ui, sans-serif;
+}
+a { color: inherit; }
+button, .button {
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 12px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+h1[tabindex='-1']:focus-visible { outline: none; text-decoration: underline; text-decoration-color: var(--focus); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vertical-align: -0.2em; }
+h1 { font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 800; line-height: 1.12; overflow-wrap: anywhere; }
+h2 { font-size: 1.2rem; font-weight: 800; }
+h2.small { font-size: 0.9rem; font-weight: 700; margin-top: 12px; }
+
+.game {
+  height: 100dvh;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 12px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+.skip { position: absolute; left: 8px; top: -100px; z-index: 5; }
+.skip:focus { top: 8px; }
+
+.top { display: flex; align-items: center; gap: 8px; flex: none; }
+.top .brand { flex: 1; font-weight: 800; font-size: 0.9rem; line-height: 1.1; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+.top button, .top .button { font-size: 0.9rem; padding: 4px 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button[aria-pressed='true'], button[aria-expanded='true'] { background: var(--ink); color: var(--on-dark); }
+.settings { flex: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.settings button { font-size: 0.9rem; }
+.note { flex: none; font-size: 0.9rem; font-weight: 700; }
+.provisional { display: inline-block; border: 2px dashed var(--ink); border-radius: 8px; padding: 0 8px; font-size: 0.9rem; font-weight: 700; align-self: center; flex: none; }
+
+.rail { flex: none; overflow-x: auto; }
+.rail ul { display: flex; gap: 6px; list-style: none; padding: 4px 3px; width: max-content; margin: 0 auto; }
+.chip { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 56px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.chip.helped { background: var(--help); color: var(--on-dark); }
+.chip.harmed, .chip.repaired { background: var(--harm); color: var(--on-dark); }
+.chip.repaired { border-style: dashed; border-width: 3px; border-color: var(--sun); }
+.chip[aria-current] { box-shadow: 0 0 0 3px var(--ink); }
+
+.gauges { flex: none; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+.gauge { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gname { display: flex; align-items: center; gap: 3px; white-space: nowrap; overflow: hidden; }
+.bar { position: relative; display: block; height: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width 0.6s var(--spring); }
+.bar i.ghost { opacity: 0.35; transition: none; }
+.gvalue { display: flex; gap: 4px; }
+.delta { border: 2px solid var(--ink); border-radius: 6px; padding: 0 3px; background: var(--card); }
+
+main { flex: 1; min-height: 9rem; display: flex; flex-direction: column; gap: 8px; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 16px; }
+
+.colour-sun { background: var(--sun); }
+.colour-coral { background: var(--coral); }
+.colour-sky { background: var(--sky); }
+.colour-mint { background: var(--mint); }
+.colour-grape { background: var(--grape); }
+.colour-pink { background: var(--pink); }
+.colour-lime { background: var(--lime); }
+.colour-tangerine { background: var(--tangerine); }
+
+.play { flex: 1; min-height: 0; overflow-y: auto; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 8px 0 var(--ink); margin: 0 2px 10px; padding: 16px; position: relative; animation: drop 0.35s var(--spring); }
+.year { font-size: clamp(3rem, 16vw, 6rem); font-weight: 900; line-height: 1; }
+.art { fill: var(--card); stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.art .paper { fill: var(--sun); }
+.play .art { float: right; width: clamp(72px, 26vw, 140px); height: auto; margin: 0 0 8px 8px; }
+.dilemma { font-size: 1.3rem; font-weight: 800; margin-top: 12px; line-height: 1.25; }
+.hint { font-size: 0.9rem; margin-top: 8px; }
+.sources { font-size: 0.9rem; margin-top: 4px; }
+.sources summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+.sources summary::before { content: '▸'; }
+.sources[open] summary::before { content: '▾'; }
+.sources ul { padding-left: 20px; overflow-wrap: anywhere; }
+
+.choices { position: sticky; bottom: 0; flex: none; display: flex; gap: 12px; background: inherit; padding: 4px 0 calc(12px + env(safe-area-inset-bottom)); }
+.chunky { flex: 1; min-height: 64px; font-size: 1.2rem; box-shadow: 0 6px 0 var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; text-decoration: none; transition: transform 0.35s var(--spring); }
+.chunky:active { transform: translateY(6px); box-shadow: none; }
+.chunky.help { background: var(--help); color: var(--on-dark); }
+.chunky.harm { background: var(--harm); color: var(--on-dark); }
+
+.panel { background: var(--card); border: 3px solid var(--ink); border-radius: 16px; padding: 12px; margin-top: 12px; }
+.start { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 12px 0; }
+.stack { position: relative; width: 220px; height: 150px; margin-bottom: 8px; }
+.stack div { position: absolute; inset: 0 55px; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 6px 0 var(--ink); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; }
+.stack div:nth-child(1) { transform: rotate(-14deg) translateX(-64px); }
+.stack div:nth-child(2) { transform: rotate(11deg) translateX(64px); }
+.start .chunky { flex: none; width: 100%; max-width: 380px; }
+
+@keyframes drop { from { opacity: 0; transform: translateY(-24px) scale(0.96); } }
+
+@media (max-width: 380px) {
+  .gauges { font-size: 0.8rem; }
+  .gname .icon { display: none; }
+  .chunky { font-size: 1.05rem; padding: 4px 8px; }
+}
+@media (max-height: 640px) {
+  .game { gap: 4px; }
+  .play .year { font-size: 2.6rem; }
+}
+@media (min-width: 900px) {
+  .game { max-width: 1040px; }
+  .game.with-gauges { display: grid; grid-template-columns: 200px minmax(0, 600px) 200px; grid-template-rows: auto auto auto minmax(0, 1fr); justify-content: center; column-gap: 20px; }
+  .game.with-gauges > * { grid-column: 1 / -1; }
+  .game.with-gauges > .gauges { grid-column: 1; grid-row: 4; align-self: center; display: flex; flex-direction: column; gap: 20px; font-size: 1.1rem; }
+  .game.with-gauges > main { grid-column: 2; grid-row: 4; }
+  .game.with-gauges > .provisional { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

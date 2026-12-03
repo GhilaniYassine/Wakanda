@@ -44,6 +44,10 @@ button, .button {
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
 /* Headings take focus only so screen readers follow the screen change; they are not controls. */
 h1[tabindex='-1']:focus { outline: none; }
+/* Original pixel landscape, drawn at 16:9 and scaled to cover. Made by scripts/gen-background.mjs. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url('/bg-paper.svg') center bottom / cover no-repeat; }
+/* Easy reading keeps a plain page. */
+body:has(.game.easy)::before { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vertical-align: -0.2em; }
 h1 { font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 800; line-height: 1.12; overflow-wrap: anywhere; }
@@ -167,8 +171,8 @@ main { flex: 1; min-height: 9rem; display: flex; flex-direction: column; gap: 8p
 /* Results */
 body:has(.game.helped) { background: var(--help-soft); }
 body:has(.game.harmed) { background: var(--harm-soft); transition: background-color 0.6s; }
-.game.helped { background: var(--help-soft); }
-.game.harmed { background: var(--harm-soft); }
+body:has(.game.helped)::before { background-image: url('/bg-help.svg'); }
+body:has(.game.harmed)::before { background-image: url('/bg-harm.svg'); }
 .ribbon { background: repeating-linear-gradient(45deg, var(--ink) 0 10px, var(--stripe) 10px 20px); color: var(--on-dark); font-weight: 700; font-size: 0.9rem; padding: 4px 10px; border-radius: 8px; margin-bottom: 8px; }
 .about { font-weight: 700; margin-top: 4px; }
 .moments { list-style: none; }

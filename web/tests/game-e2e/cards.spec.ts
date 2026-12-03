@@ -36,7 +36,11 @@ test('at 320 x 568 both choices stay inside the viewport on every card, in both 
   await page.setViewportSize({ width: 320, height: 568 })
   for (const lang of ['fr', 'en']) {
     await openCard(page)
-    if (lang === 'en') await page.getByRole('button', { name: 'English' }).click()
+    if (lang === 'en') {
+      await page.getByRole('button', { name: 'Réglages' }).click()
+      await page.getByRole('button', { name: 'English' }).click()
+      await page.getByRole('button', { name: 'Settings' }).click()
+    }
     for (const card of cards) {
       await page.evaluate((year) => (window.location.hash = `#/year/${year}`), card.year)
       await expect(page.locator('.play')).toHaveAttribute('data-card', card.id)

@@ -148,9 +148,6 @@ main { flex: 1; min-height: 9rem; display: flex; flex-direction: column; gap: 8p
   .game.with-gauges > main { grid-column: 2; grid-row: 4; }
   .game.with-gauges > .provisional { justify-self: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
 
 /* Results */
 body:has(.game.helped) { background: var(--help-soft); }
@@ -207,3 +204,16 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
 .tile.harmed .mark, .tile.repaired .mark { background: var(--harm); color: var(--on-dark); }
 .tile.repaired .mark { border: 3px dashed var(--sun); }
 .closing { font-weight: 800; text-align: center; }
+
+/* Easy reading */
+.game.easy { font-size: 1.35rem; line-height: 1.8; letter-spacing: 0.02em; text-align: left; }
+.easy h1, .easy h2, .easy .dilemma { line-height: 1.4; }
+.easy .start, .easy .ending h1, .easy .ending .year, .easy .closing { text-align: left; align-items: flex-start; }
+.easy .moments li, .easy .play p { margin-top: 12px; }
+.easy .prediction { font-size: 1.35rem; }
+.easy .art { animation: none; }
+
+/* Calm motion: nothing moves; screens fade. Same information. */
+.calm, .calm * { transition: none !important; animation: none !important; }
+.calm .play, .calm .scroll, .calm .start { animation: fade 0.15s !important; }
+.calm .chunky:active { transform: none; }

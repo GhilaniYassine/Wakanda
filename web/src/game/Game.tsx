@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { prefersMoreContrast, watchMoreContrast } from '../design/prefs'
 import { useI18n } from '../i18n/I18n'
 import type { Content } from './content'
 import { CONTENT } from './data'
@@ -8,9 +9,11 @@ import { Ending } from './Ending'
 import { PlayCard } from './PlayCard'
 import { Bloom, Crack } from './Result'
 import { parseRoute, type Route } from './route'
+import { Start } from './Start'
 import { EMPTY_GAME, aim, gaugeValues, nextCard, play, repair, sequence, unplay, type ChoiceSide, type Gauges, type Mode } from './state'
 import { useDeltas } from './useDeltas'
-import { STRINGS, fill } from './strings'
+import { useSavedGame } from './useSavedGame'
+import { STRINGS } from './strings'
 import { GaugeStrip, Icon, Rail, describeEffects } from './ui'
 
 function useRoute(): Route {
@@ -23,6 +26,8 @@ function useRoute(): Route {
   return route
 }
 
+const prefersCalm = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const go = (hash: string) => {
   window.location.hash = hash
 }
@@ -31,7 +36,11 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   const { lang, setLang } = useI18n()
   const s = STRINGS[lang]
   const route = useRoute()
-  const [game, setGame] = useState(EMPTY_GAME)
+  const [game, setGame, kept] = useSavedGame(content)
+  const [easy, setEasy] = useState(prefersMoreContrast)
+  const [calm, setCalm] = useState(prefersCalm)
+  const [settings, setSettings] = useState(false)
+  useEffect(() => watchMoreContrast(() => setEasy(true)), [])
   const [preview, setPreview] = useState<ChoiceSide | null>(null)
   const [said, setSaid] = useState('')
 
@@ -66,6 +75,10 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     setGame(EMPTY_GAME)
     setFresh(null)
     go('#/')
+  }
+  const resume = () => {
+    const open = nextCard(content, game)
+    go(open ? `#/year/${open.year}` : '#/2046')
   }
   const choose = (side: ChoiceSide) => {
     if (!card) return
@@ -121,7 +134,11 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   }, [])
 
   return (
-    <div className={['game', card && 'with-gauges', choice?.side === 'help' && 'helped', choice?.side === 'harm' && 'harmed'].filter(Boolean).join(' ')}>
+    <div
+      className={['game', card && 'with-gauges', choice?.side === 'help' && 'helped', choice?.side === 'harm' && 'harmed', easy && 'easy', calm && 'calm']
+        .filter(Boolean)
+        .join(' ')}
+    >
       {card ? (
         <button type="button" className="skip" onClick={() => document.querySelector<HTMLButtonElement>('.choices button')?.focus()}>
           {s.skip}
@@ -134,11 +151,28 @@ export function Game({ content = CONTENT }: { content?: Content }) {
         <a className="button" href="#/2046" aria-current={route.name === 'end' ? 'page' : undefined}>
           {s.my2046}
         </a>
-        <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
-          {s.language}
-        </button>
+        {route.name !== 'start' || card ? (
+          <button type="button" className="gear" aria-label={s.settings} aria-expanded={settings} onClick={() => setSettings(!settings)}>
+            <Icon name="gear" />
+          </button>
+        ) : null}
       </header>
+      {/* Always shown on the start screen, behind the header button elsewhere. */}
+      {settings || (route.name !== 'end' && !card) ? (
+        <div className="settings" role="group" aria-label={s.settings}>
+          <button type="button" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} lang={lang === 'fr' ? 'en' : 'fr'}>
+            {s.language}
+          </button>
+          <button type="button" aria-pressed={easy} onClick={() => setEasy(!easy)}>
+            {s.easy}
+          </button>
+          <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
+            {s.calm}
+          </button>
+        </div>
+      ) : null}
       {content.placeholder ? <p className="provisional">{s.placeholder}</p> : null}
+      {!kept ? <p className="note">{s.noSave}</p> : null}
       <p className="sr" role="status">
         {said}
       </p>
@@ -146,27 +180,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
       {route.name === 'end' ? (
         <Ending content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onReplay={replay} />
       ) : !card ? (
-        <main>
-          <div className="start">
-            <div className="stack" aria-hidden="true">
-              <div className="colour-sky">{content.innovations[0]!.year}</div>
-              <div className="colour-pink">2046</div>
-              <div className="colour-sun">?</div>
-            </div>
-            <h1 tabIndex={-1} ref={heading}>
-              {s.tagline}
-            </h1>
-            <p>{s.intro}</p>
-            <button type="button" className="chunky help" onClick={() => start('all')}>
-              {fill(s.playAll, { n: content.innovations.length })}
-            </button>
-            {content.shortVisit.length > 0 ? (
-              <button type="button" className="chunky" onClick={() => start('short')}>
-                {fill(s.playShort, { n: content.shortVisit.length })}
-              </button>
-            ) : null}
-          </div>
-        </main>
+        <Start content={content} s={s} headingRef={heading} saved={Object.keys(game.choices).length > 0} onStart={start} onResume={resume} />
       ) : (
         <>
           <Rail content={content} lang={lang} s={s} choices={game.choices} current={card} />
@@ -174,7 +188,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
           <main>
             {!choice ? (
               <>
-                <PlayCard key={card.id} card={card} lang={lang} s={s} easy={false} headingRef={heading} />
+                <PlayCard key={card.id} card={card} lang={lang} s={s} easy={easy} headingRef={heading} />
                 <div className="choices">
                   {button('harm')}
                   {button('help')}
@@ -182,7 +196,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
               </>
             ) : choice.side === 'help' ? (
               <>
-                <Bloom key={card.id} content={content} card={card} lang={lang} s={s} easy={false} headingRef={heading} />
+                <Bloom key={card.id} content={content} card={card} lang={lang} s={s} easy={easy} headingRef={heading} />
                 <div className="choices">
                   <button type="button" className="chunky" onClick={() => choose('harm')}>
                     {s.other}
@@ -200,7 +214,7 @@ export function Game({ content = CONTENT }: { content?: Content }) {
                   card={card}
                   lang={lang}
                   s={s}
-                  easy={false}
+                  easy={easy}
                   headingRef={heading}
                   choice={choice}
                   fresh={fresh === card.id}

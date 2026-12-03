@@ -31,6 +31,8 @@ test('on touch, a vertical swipe scrolls the card and a sideways swipe chooses',
   const context = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true })
   const page = await context.newPage()
   await openCard(page, 0)
+  // Make sure the card overflows whatever the length of the shipped text.
+  await page.locator('.play').evaluate((card) => card.insertAdjacentHTML('beforeend', '<div style="height:600px"></div>'))
   const cdp = await context.newCDPSession(page)
   const swipe = async (dx: number, dy: number) => {
     const box = (await page.locator('.play').boundingBox())!

@@ -11,3 +11,7 @@ Owner change of 2026-12-03 (relayed by the coordinator): Next.js front end, Rust
 | Tests | Vitest + Testing Library, PGlite, Playwright with the installed Chrome, `cargo test` with local stubs. |
 
 Rejected: one Vercel project with Services (beta, no official Rust service example found); Rust functions inside the Next.js project (one failing toolchain would stop the site from deploying).
+
+## Two-faces game (2026-12-03)
+
+The site is now `web/src/game/`: Next.js, React and TypeScript as above, plain CSS, no new dependency, no network call after load. State is React plus `localStorage`. The Rust API and Supabase are not used.

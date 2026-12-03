@@ -32,7 +32,8 @@ describe('content validator', () => {
     expect(parsed.content.innovations.map((c) => [c.kind, c.horizonYear])).toEqual([['real', 2040], ['real', 2040], ['imagined', 2040]])
   })
 
-  it('has one card for every year from 2006 to 2046 in the shipped file, imagined after 2026', () => {
+  // Guards our placeholder set only, so the owner's file is free to differ.
+  it.runIf(shipped.placeholder)('the placeholder set has every year from 2006 to 2046, imagined after 2026', () => {
     expect(CONTENT.innovations.map((c) => c.year)).toEqual(Array.from({ length: 41 }, (_, i) => 2006 + i))
     for (const card of CONTENT.innovations) {
       expect(card.kind, card.id).toBe(card.year > 2026 ? 'imagined' : 'real')

@@ -377,25 +377,25 @@
       "sources": [ { "label": "Wikipedia, National Ignition Facility", "url": "https://en.wikipedia.org/wiki/National_Ignition_Facility", "status": "checked" } ]
     },
     {
-      "id": "gene-therapy", "year": 2023, "colour": "coral", "artwork": "blood",
+      "id": "weight-drugs", "year": 2023, "colour": "coral", "artwork": "pill",
       "fr": {
-        "title": "Le premier traitement CRISPR autorisé",
-        "happened": "En novembre 2023, le Royaume-Uni autorise un traitement issu de CRISPR contre la drépanocytose et la bêta-thalassémie.",
-        "easy": "En 2023, un traitement qui modifie l'ADN est autorisé.",
-        "dilemma": "Guérir, mais qui ?",
-        "helpful": { "moments": ["Une jeune femme passe un hiver entier sans crise de douleur.", "Un hôpital public forme une équipe pour proposer le traitement."], "prediction": "En 2036, le traitement coûte beaucoup moins et existe là où la maladie est la plus fréquente." },
-        "harmful": { "moments": ["Un père sait que le remède existe mais ne peut pas le payer.", "Des patients d'autres pays ne sont jamais proposés pour l'essayer."], "prediction": "En 2036, la guérison génétique est un luxe.", "repair": "On négocie les prix et on investit là où vivent les malades." }
+        "title": "Des médicaments qui font maigrir",
+        "happened": "Le 8 novembre 2023, les États-Unis autorisent Zepbound contre l'obésité. En décembre, la revue Science désigne ces médicaments, dits GLP-1, découverte de l'année.",
+        "easy": "En 2023, des médicaments contre l'obésité sont salués comme une grande découverte.",
+        "dilemma": "Soigner l'obésité, ou imposer la minceur ?",
+        "helpful": { "moments": ["Un homme marche de nouveau jusqu'au parc sans s'arrêter pour reprendre son souffle.", "Une femme évite une crise cardiaque et voit grandir ses petits-enfants."], "prediction": "En 2036, ces traitements sont abordables et s'ajoutent à une meilleure alimentation pour tous." },
+        "harmful": { "moments": ["Une patiente diabétique ne trouve plus son traitement, très demandé ailleurs.", "Un adolescent se croit obligé de maigrir à tout prix et cache son mal-être.", "Une mère qui ne peut pas payer reste sans soin, et on la juge."], "prediction": "En 2036, la minceur s'achète et l'on oublie d'améliorer la nourriture et les conditions de vie.", "repair": "Un médecin suit les patients, les prix se négocient et personne n'est jugé sur son corps." }
       },
       "en": {
-        "title": "The first approved CRISPR treatment",
-        "happened": "In November 2023, the United Kingdom approved a CRISPR-based treatment for sickle cell disease and beta thalassaemia.",
-        "easy": "In 2023, a treatment that edits DNA was approved.",
-        "dilemma": "Cure, but whom?",
-        "helpful": { "moments": ["A young woman gets through a whole winter without a pain crisis.", "A public hospital trains a team to offer the treatment."], "prediction": "By 2036, the treatment costs far less and exists where the disease is most common." },
-        "harmful": { "moments": ["A father knows the cure exists but cannot pay for it.", "Patients in other countries are never offered a chance to try it."], "prediction": "By 2036, genetic healing is a luxury.", "repair": "Prices are negotiated and money goes where patients live." }
+        "title": "Medicines that help people lose weight",
+        "happened": "On 8 November 2023, the United States approved Zepbound for obesity. In December, the journal Science named these medicines, called GLP-1 drugs, Breakthrough of the Year.",
+        "easy": "In 2023, medicines against obesity were hailed as a major breakthrough.",
+        "dilemma": "Treat obesity, or push everyone to be thin?",
+        "helpful": { "moments": ["A man walks to the park again without stopping to catch his breath.", "A woman avoids a heart attack and watches her grandchildren grow up."], "prediction": "By 2036, these treatments are affordable and come on top of better food for everyone." },
+        "harmful": { "moments": ["A patient with diabetes can no longer find her treatment, in high demand elsewhere.", "A teenager feels he must get thin at any price and hides his distress.", "A mother who cannot pay goes without care, and is judged for it."], "prediction": "By 2036, thinness is bought, and improving food and living conditions is forgotten.", "repair": "Doctors follow patients, prices are negotiated and nobody is judged for their body." }
       },
-      "effects": { "helpful": { "health": 3, "sharing": 1 }, "harmful": { "sharing": -3, "health": -1 } },
-      "sources": [ { "label": "Wikipedia, Exagamglogene autotemcel", "url": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel", "status": "checked" } ]
+      "effects": { "helpful": { "health": 3, "sharing": 1 }, "harmful": { "sharing": -3, "health": -2 } },
+      "sources": [{ "label": "FDA, approval of Zepbound, 8 November 2023", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-new-medication-chronic-weight-management", "status": "checked" }, { "label": "AAAS, Science's 2023 Breakthrough of the Year", "url": "https://aaas.org/news/sciences-2023-breakthrough-glp-1-agonists-show-promise-against-obesity-associated-disease", "status": "checked" }]
     },
     {
       "id": "brain-implant", "year": 2024, "colour": "grape", "artwork": "brain",

@@ -152,6 +152,16 @@ const ART: Record<string, React.ReactNode> = {
       <path className="paper" d="M88 96h24v18h18v24h-18v18H88v-18H70v-24h18z" />
     </>
   ),
+  pill: (
+    <>
+      <g transform="rotate(-40 100 100)">
+        <rect x="22" y="68" width="156" height="64" rx="32" />
+        <path className="paper" d="M100 68h46a32 32 0 010 64h-46z" />
+      </g>
+      <circle cx="48" cy="46" r="14" className="paper" />
+      <circle cx="156" cy="160" r="18" />
+    </>
+  ),
   brain: (
     <>
       <path d="M100 40c-20-26-60-10-52 18-30 6-32 48-6 56-12 32 30 56 58 32 28 24 70 0 58-32 26-8 24-50-6-56 8-28-32-44-52-18z" />

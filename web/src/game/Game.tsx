@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { prefersMoreContrast, watchMoreContrast } from '../design/prefs'
 import { useI18n } from '../i18n/I18n'
+import { SoundEngine } from '../sound/engine'
 import { Confetti } from './Confetti'
 import type { Content } from './content'
 import { CONTENT } from './data'
@@ -42,6 +43,24 @@ export function Game({ content = CONTENT }: { content?: Content }) {
   const [calm, setCalm] = useState(prefersCalm)
   const [settings, setSettings] = useState(false)
   useEffect(() => watchMoreContrast(() => setEasy(true)), [])
+  // Off by default. Every sound repeats something already on screen.
+  const [engine] = useState(() => new SoundEngine())
+  const [sound, setSound] = useState(false)
+  useEffect(() => () => engine.disable(), [engine])
+  const toggleSound = () => {
+    if (sound) {
+      engine.disable()
+      setSound(false)
+      return
+    }
+    try {
+      engine.enable()
+      engine.play('on')
+      setSound(true)
+    } catch {
+      setSaid(s.noSound)
+    }
+  }
   const [preview, setPreview] = useState<ChoiceSide | null>(null)
   const [said, setSaid] = useState('')
 
@@ -85,12 +104,14 @@ export function Game({ content = CONTENT }: { content?: Content }) {
     if (!card) return
     setGame(play(game, card.id, side))
     setFresh(card.id)
+    engine.play(side === 'help' ? 'chime' : 'thud')
     const effects = side === 'help' ? card.effects.helpful : card.effects.harmful
     setSaid(`${side === 'help' ? s.helpedTitle : s.harmedTitle}. ${describeEffects(content, lang, s, effects)}.`)
   }
   const fix = (safeguard: string) => {
     if (!card) return
     setGame(repair(game, card.id, safeguard))
+    engine.play('tick')
     const gauge = content.safeguards.find((g) => g.id === safeguard)!.gauge
     setSaid({ good: s.goodAim, elsewhere: s.elsewhere, missed: s.missed }[aim(card, gauge)])
   }
@@ -169,6 +190,9 @@ export function Game({ content = CONTENT }: { content?: Content }) {
           </button>
           <button type="button" aria-pressed={calm} onClick={() => setCalm(!calm)}>
             {s.calm}
+          </button>
+          <button type="button" aria-pressed={sound} onClick={toggleSound}>
+            {s.sound}
           </button>
         </div>
       ) : null}

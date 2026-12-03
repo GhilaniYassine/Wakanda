@@ -245,3 +245,7 @@ body:has(.game.harmed) { background: var(--harm-soft); transition: background-co
 .game.harmed .bar i { transition: width 1.4s ease-in-out; }
 @keyframes burst { from { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(280deg); } }
 .calm.harmed .bar i { transition: none; }
+.art .line { fill: none; }
+.art .solid { fill: var(--ink); }
+.art .paper { fill: var(--sun); }
+.colour-sun .art .paper, .colour-tangerine .art .paper { fill: var(--sky); }

@@ -32,6 +32,15 @@ export interface Source {
   status: 'checked' | 'a-verifier'
 }
 
+export interface Photo {
+  src: string
+  fit: 'cover' | 'contain'
+  fr: string
+  en: string
+  credit: string
+  url: string
+}
+
 export interface Card {
   id: string
   year: number
@@ -45,6 +54,10 @@ export interface Card {
   en: CardText
   effects: { helpful: Effects; harmful: Effects }
   sources: Source[]
+  /** A photo of the innovation. Without one, the card shows a drawing. */
+  image?: Photo
+  /** Three short steps showing how it works. */
+  steps?: { fr: string[]; en: string[] }
 }
 
 export interface Named {
@@ -194,6 +207,29 @@ export function parseContent(raw: unknown): Parsed {
     if (kind === 'real' && sources.length === 0) errors.push(`${where}.sources: at least one entry`)
     if (kind === 'imagined' && sources.length > 0) errors.push(`${where}.sources: an imagined card has none`)
 
+    let image: Photo | undefined
+    if (c.image !== undefined) {
+      const at = `${where}.image`
+      const img = obj(c.image, at)
+      const src = text(img.src, `${at}.src`, 160)
+      const url = text(img.url, `${at}.url`, 400)
+      // The picture is served by the museum itself; the credit link leads to its origin.
+      if (src && !/^\/img\/[\w./-]+$/.test(src)) errors.push(`${at}.src: must be a file under /img/`)
+      if (url && !/^https:\/\/[^\s]+$/.test(url)) errors.push(`${at}.url: must be an https address`)
+      image = { src, url, fit: img.fit === 'contain' ? 'contain' : 'cover', fr: text(img.fr, `${at}.fr`, 160), en: text(img.en, `${at}.en`, 160), credit: text(img.credit, `${at}.credit`, 160) }
+    }
+
+    let steps: Card['steps']
+    if (c.steps !== undefined) {
+      const raw = obj(c.steps, `${where}.steps`)
+      const three = (v: unknown, at: string) => {
+        const items = list(v, at)
+        if (items.length !== 3) errors.push(`${at}: exactly 3 steps`)
+        return items.map((x, j) => text(x, `${at}[${j}]`, 48))
+      }
+      steps = { fr: three(raw.fr, `${where}.steps.fr`), en: three(raw.en, `${where}.steps.en`) }
+    }
+
     const fx = obj(c.effects, `${where}.effects`)
     return {
       id,
@@ -206,6 +242,8 @@ export function parseContent(raw: unknown): Parsed {
       en: block(c.en, `${where}.en`),
       effects: { helpful: effects(fx.helpful, `${where}.effects.helpful`), harmful: effects(fx.harmful, `${where}.effects.harmful`) },
       sources,
+      ...(image ? { image } : {}),
+      ...(steps ? { steps } : {}),
     }
   })
 

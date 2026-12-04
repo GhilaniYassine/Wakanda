@@ -1,6 +1,7 @@
 // The 2046 the visitor built, and the collection that is the museum.
 import { useState, type Ref } from 'react'
 import type { Lang } from '../i18n/dict'
+import { FrontPage } from './Ai'
 import { Artwork } from './Artwork'
 import { YEAR_END, type Content } from './content'
 import { counts, gaugeValues, headline, type Choices, type Gauges } from './state'
@@ -87,6 +88,7 @@ export function Ending(props: { content: Content; lang: Lang; s: Strings; choice
             </li>
           ))}
         </ul>
+        <FrontPage content={content} lang={lang} choices={choices} />
         <h2>{s.collection}</h2>
         {content.innovations.some((c) => c.kind === 'imagined') ? <p className="legend">{s.stripes}</p> : null}
         <ul className="tiles">

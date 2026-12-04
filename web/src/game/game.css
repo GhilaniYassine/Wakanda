@@ -318,3 +318,88 @@ body:has(.game.harmed)::before { background-image: url('/bg-harm.svg'); }
 .card-face.flight { position: fixed; margin: 0; z-index: 3; overflow: hidden; pointer-events: none; transition: none; animation: glide 1.1s cubic-bezier(0.25, 0.6, 0.35, 1) forwards; }
 @keyframes glide { from { transform: var(--from); opacity: 1; } 35% { opacity: 0.9; } to { transform: var(--to); opacity: 0; } }
 .card-face.flight.still, .calm .card-face.flight.still { animation: fade 0.2s linear reverse forwards !important; }
+
+/* Pictures: the innovation first, in a framed window. */
+.picture { margin: 0 0 10px; }
+.frame { position: relative; height: clamp(170px, 34dvh, 340px); border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--card); }
+.frame > img, .frame > .scene, .frame > .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame .photo { object-fit: cover; object-position: 50% 35%; animation: kenburns 14s ease-in-out infinite alternate; }
+.frame.contain .photo { object-fit: contain; padding: 6px; animation: none; filter: drop-shadow(0 4px 10px #0006); }
+.frame .backdrop { object-fit: cover; filter: blur(18px) saturate(1.4) brightness(1.1); transform: scale(1.2); opacity: 0.7; }
+.frame > .art { padding: 12px; float: none; margin: 0; }
+.picture figcaption { font-size: 0.75rem; line-height: 1.3; margin-top: 4px; }
+.picture figcaption a { display: inline-block; opacity: 0.85; overflow-wrap: anywhere; }
+.headline { display: flex; align-items: center; gap: 12px; }
+.card-face .headline .year { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+.headline h1 { font-size: clamp(1.25rem, 5vw, 1.8rem); }
+.grown { width: min(100%, 440px); border-radius: 20px; padding: 8px; }
+.grown .picture, .half .picture { margin: 0; width: 100%; }
+.grown .frame { height: clamp(160px, 30dvh, 260px); }
+.broken { width: min(88%, 320px); height: 180px; }
+.half .frame { height: 100%; border: 0; border-radius: 14px; }
+.half .picture { height: 100%; }
+.half .photo, .half .scene * { animation: none !important; }
+
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes float { 50% { translate: 0 -7px; } }
+.game.calm .picture *, .game.easy .picture * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .picture * { animation: none !important; } }
+
+/* The top bar: one row, grouped, same height everywhere. */
+.top { position: sticky; top: 0; z-index: 20; gap: 8px; padding: 6px 8px; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); margin-bottom: 4px; }
+.top .brandname { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.top button, .top .button { border-width: 2px; border-radius: 12px; gap: 6px; }
+.lang { display: flex; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; flex: none; }
+.top .lang button { border: 0; border-radius: 0; min-height: 40px; }
+.top .lang button[aria-pressed='true'] { background: var(--ink); color: var(--on-dark); }
+.display { position: relative; flex: none; }
+.menu { position: absolute; right: 0; top: calc(100% + 10px); width: min(280px, 82vw); display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--card); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink); }
+.top .menu .option { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 56px; background: var(--card); color: var(--ink); }
+.option b { display: block; }
+.option small { display: block; font-weight: 500; font-size: 0.8rem; }
+.switch { flex: none; width: 40px; height: 24px; border: 2px solid var(--ink); border-radius: 20px; background: radial-gradient(circle at 11px 50%, var(--ink) 7px, transparent 8px); }
+.option[aria-pressed='true'] .switch { background: radial-gradient(circle at 25px 50%, #fff 7px, transparent 8px), var(--help); }
+@media (max-width: 700px) {
+  .top .wordy { display: none; }
+  .top { gap: 6px; padding: 5px; }
+  .top .brandname { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .top .mine { font-size: 0.8rem; }
+  .frame { height: clamp(140px, 22dvh, 240px); }
+  .picture figcaption { font-size: 0.7rem; }
+}
+
+/* AI features */
+.forge input { width: 100%; font: inherit; min-height: 56px; padding: 0 12px; margin-top: 4px; border: 3px solid var(--ink); border-radius: 14px; color: var(--ink); background: #fff; }
+.forge label { font-weight: 800; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ideas button { font-size: 0.85rem; border-width: 2px; }
+button.wide:disabled { opacity: 0.55; cursor: not-allowed; }
+.forging { font-weight: 800; font-size: 1.3rem; margin-top: 16px; animation: float 1.2s ease-in-out infinite; }
+.forged { margin-top: 18px; padding: 16px; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink); background: var(--sun); animation: grow 0.6s var(--spring); }
+.forged.help { background: var(--help-soft); }
+.forged.harm { background: var(--harm-soft); }
+.bigemoji { font-size: 5.5rem; line-height: 1.2; text-align: center; animation: float 4s ease-in-out infinite; }
+.forged.harm .bigemoji { filter: grayscale(1); }
+.forged .choices { position: static; margin-top: 12px; background: none; }
+.forged .chunky[aria-pressed='true'] { outline: 4px solid var(--sun); outline-offset: -8px; }
+.forged .chunky.help[aria-pressed='true'] { background: var(--help); }
+.forged .chunky.harm[aria-pressed='true'] { background: var(--harm); }
+.frontpage { margin-top: 16px; }
+.newspaper { margin-top: 12px; padding: 18px; background: #fffdf5; border: 3px solid var(--ink); box-shadow: 0 8px 0 var(--ink); text-align: left; animation: grow 0.8s var(--spring); }
+.masthead { font: 900 1.6rem/1.2 Georgia, serif; text-align: center; border-bottom: 6px double var(--ink); padding-bottom: 8px; margin-bottom: 10px; }
+.newspaper h2 { font: 900 clamp(1.5rem, 5vw, 2.2rem)/1.15 Georgia, serif; }
+.subhead { font-style: italic; margin: 8px 0 12px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; border-top: 2px solid var(--ink); padding-top: 12px; font-size: 1rem; }
+.newspaper h3 { font: 800 1.05rem/1.25 Georgia, serif; margin-bottom: 4px; }
+.newspaper blockquote { margin-top: 14px; padding: 10px 14px; border-left: 6px solid var(--sun); font-style: italic; }
+.game.calm .forged, .game.calm .newspaper, .game.calm .bigemoji, .game.calm .forging { animation: none; }
+@media (prefers-reduced-motion: reduce) { .forged, .newspaper, .bigemoji, .forging { animation: none; } }
+.top .forgelink { background: var(--sun); font-size: 0.9rem; padding: 4px 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+@media (max-width: 420px) { .top .forgelink, .top .mine { font-size: 0.75rem; padding: 4px 5px; } .top .lang button { min-width: 38px; padding: 4px 6px; } }
+
+/* How it works: three steps over the photo's foot, lighting up in order. */
+.how { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: -22px 6px 4px; position: relative; z-index: 1; }
+.how li { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--card); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink); padding: 5px 4px; font-size: 0.82rem; font-weight: 800; line-height: 1.2; animation: pop 0.45s var(--spring) both; }
+.how li + li::before { content: '➜' / ''; position: absolute; left: -14px; font-size: 0.8rem; }
+.game.calm .how li, .game.easy .how li { animation: none; }
+@media (max-width: 380px) { .how li { font-size: 0.75rem; } }

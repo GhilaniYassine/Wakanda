@@ -395,7 +395,9 @@ button.wide:disabled { opacity: 0.55; cursor: not-allowed; }
 .game.calm .forged, .game.calm .newspaper, .game.calm .bigemoji, .game.calm .forging { animation: none; }
 @media (prefers-reduced-motion: reduce) { .forged, .newspaper, .bigemoji, .forging { animation: none; } }
 .top .forgelink { background: var(--sun); font-size: 0.9rem; padding: 4px 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
-@media (max-width: 420px) { .top .forgelink, .top .mine { font-size: 0.75rem; padding: 4px 5px; } .top .lang button { min-width: 38px; padding: 4px 6px; } }
+.top .cyberlink { background: var(--mint); color: var(--ink); font-size: 0.9rem; padding: 4px 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+@media (max-width: 560px) { .top { flex-wrap: wrap; } }
+@media (max-width: 420px) { .top .forgelink, .top .cyberlink, .top .mine { font-size: 0.75rem; padding: 4px 5px; } .top .lang button { min-width: 38px; padding: 4px 6px; } }
 
 /* How it works: three steps over the photo's foot, lighting up in order. */
 .how { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: -22px 6px 4px; position: relative; z-index: 1; }

@@ -66,6 +66,9 @@ export function TopBar({ s, lang, setLang, options, atEnd, atForge }: { atForge:
       <a className="button forgelink" href="#/forge" aria-current={atForge ? 'page' : undefined}>
         <span aria-hidden="true">⚒️</span> {lang === 'fr' ? 'Forge IA' : 'AI forge'}
       </a>
+      <a className="button cyberlink" href="/cyber-escape">
+        <span aria-hidden="true">🔐</span> {lang === 'fr' ? 'Cyber Escape' : 'Cyber Escape'}
+      </a>
       <a className="button mine" href="#/2046" aria-current={atEnd ? 'page' : undefined}>
         {s.my2046}
       </a>

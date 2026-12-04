@@ -131,6 +131,18 @@
         "en": "The Like sign outside Facebook's headquarters",
         "credit": "Kevin Krejci from Near the Pacific Ocean, DSA, CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Facebook_Like_sign.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👤 Un profil",
+          "🤝 Des amis",
+          "📣 Tout se partage"
+        ],
+        "en": [
+          "👤 A profile",
+          "🤝 Friends",
+          "📣 All is shared"
+        ]
       }
     },
     {
@@ -205,6 +217,18 @@
         "en": "A first-generation iPhone",
         "credit": "John Ballinger, CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Entsperrtes_iPhone.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👆 On touche",
+          "📲 Des applis",
+          "🌍 Tout en poche"
+        ],
+        "en": [
+          "👆 You touch",
+          "📲 Apps",
+          "🌍 All in a pocket"
+        ]
       }
     },
     {
@@ -279,6 +303,18 @@
         "en": "A token Bitcoin coin held in front of a laptop",
         "credit": "Shixart1985, CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_Bitcoin_physical_coin_with_blurry_background.jpg"
+      },
+      "steps": {
+        "fr": [
+          "💻 Des ordinateurs",
+          "📒 Un registre commun",
+          "🪙 Payer sans banque"
+        ],
+        "en": [
+          "💻 Computers",
+          "📒 A shared ledger",
+          "🪙 Pay without a bank"
+        ]
       }
     },
     {
@@ -357,6 +393,18 @@
         "en": "The door of an Aadhaar enrolment centre in India",
         "credit": "Suyash.dwivedi, CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Aadhaar_Seva_Kendra,_Bhopal.jpg"
+      },
+      "steps": {
+        "fr": [
+          "👁️ Empreintes et iris",
+          "🔢 Un numéro",
+          "🔓 Accès aux services"
+        ],
+        "en": [
+          "👁️ Prints and iris",
+          "🔢 One number",
+          "🔓 Access to services"
+        ]
       }
     },
     {
@@ -425,11 +473,23 @@
       ],
       "image": {
         "src": "/img/innovations/synthetic-genome.jpg",
-        "fit": "contain",
-        "fr": "Illustration d'une bactérie Mycoplasma vue en coupe",
-        "en": "Cutaway illustration of a Mycoplasma bacterium",
-        "credit": "David Goodsell, CC BY 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:2011_Mycoplasma-mycoides.tif"
+        "fit": "cover",
+        "fr": "Une chercheuse prépare des échantillons en biologie",
+        "en": "A researcher preparing biology samples",
+        "credit": "Oak Ridge National Laboratory, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg"
+      },
+      "steps": {
+        "fr": [
+          "⌨️ ADN écrit",
+          "🧬 ADN fabriqué",
+          "🦠 Une cellule vit"
+        ],
+        "en": [
+          "⌨️ DNA written",
+          "🧬 DNA built",
+          "🦠 A cell lives"
+        ]
       }
     },
     {
@@ -503,6 +563,18 @@
         "en": "A phone with the Siri voice assistant open",
         "credit": "Kārlis Dambrāns, CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:With_UK_English_Siri_understands_me_much_better.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🗣️ Tu parles",
+          "🧠 Il comprend",
+          "✅ Il agit"
+        ],
+        "en": [
+          "🗣️ You speak",
+          "🧠 It understands",
+          "✅ It acts"
+        ]
       }
     },
     {
@@ -572,10 +644,22 @@
       "image": {
         "src": "/img/innovations/crispr.jpg",
         "fit": "cover",
-        "fr": "Illustration : CRISPR agit sur un brin d'ADN comme un outil",
-        "en": "Illustration: CRISPR working on a strand of DNA like a tool",
-        "credit": "Ernesto del Aguila III, NHGRI, Public domain",
-        "url": "https://commons.wikimedia.org/wiki/File:NHGRI-97218.jpg"
+        "fr": "En laboratoire, on prépare des échantillons d'ADN",
+        "en": "In the lab, DNA samples being prepared",
+        "credit": "Marta D, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Behind_the_lab_work.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🔎 Trouver le gène",
+          "✂️ Couper l'ADN",
+          "🩹 Corriger"
+        ],
+        "en": [
+          "🔎 Find the gene",
+          "✂️ Cut the DNA",
+          "🩹 Fix it"
+        ]
       }
     },
     {
@@ -649,6 +733,18 @@
         "en": "Researcher Mark Post holding a cultured meat burger",
         "credit": "Mosa Meat, CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Mark_Post_with_Maastricht_Burger.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🐄 Quelques cellules",
+          "🧫 Elles poussent",
+          "🍔 De la viande"
+        ],
+        "en": [
+          "🐄 A few cells",
+          "🧫 They grow",
+          "🍔 Meat"
+        ]
       }
     },
     {
@@ -723,6 +819,18 @@
         "en": "This face does not exist: a machine invented it",
         "credit": "StyleGAN2, Public domain",
         "url": "https://commons.wikimedia.org/wiki/File:This_Person_Does_Not_Exist_example.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🖼️ Des millions de photos",
+          "🧠 La machine apprend",
+          "🙂 Un visage inventé"
+        ],
+        "en": [
+          "🖼️ Millions of photos",
+          "🧠 The machine learns",
+          "🙂 An invented face"
+        ]
       }
     },
     {
@@ -796,6 +904,18 @@
         "en": "A Falcon 9 first stage coming back to land",
         "credit": "SpaceX, CC0",
         "url": "https://commons.wikimedia.org/wiki/File:CRS-6_first_stage_booster_landing_attempt.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🚀 Décollage",
+          "↩️ Retour",
+          "♻️ On réutilise"
+        ],
+        "en": [
+          "🚀 Lift-off",
+          "↩️ Return",
+          "♻️ Use again"
+        ]
       }
     },
     {
@@ -870,6 +990,18 @@
         "en": "A Go board with black and white stones",
         "credit": "Dietmar Rabich, CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Go_(13%C3%9713)_--_2021_--_6741.jpg"
+      },
+      "steps": {
+        "fr": [
+          "♟️ Des parties",
+          "🔁 Elle s'entraîne",
+          "🏆 Elle bat un champion"
+        ],
+        "en": [
+          "♟️ Many games",
+          "🔁 It trains",
+          "🏆 It beats a champion"
+        ]
       }
     },
     {
@@ -940,11 +1072,23 @@
       ],
       "image": {
         "src": "/img/innovations/transformer.jpg",
-        "fit": "contain",
-        "fr": "Schéma de l'architecture Transformer",
-        "en": "Diagram of the Transformer architecture",
-        "credit": "Yuening Jia, CC BY-SA 3.0",
-        "url": "https://commons.wikimedia.org/wiki/File:The-Transformer-model-architecture.png"
+        "fit": "cover",
+        "fr": "Une personne écrit sur un ordinateur",
+        "en": "A person writing on a laptop",
+        "credit": "Shixart1985, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Hands_of_a_woman_typing_on_the_Macbook_keyboard_and_write_on_note_book.jpg"
+      },
+      "steps": {
+        "fr": [
+          "📚 Beaucoup de textes",
+          "🔗 Liens entre les mots",
+          "✍️ Elle écrit"
+        ],
+        "en": [
+          "📚 Lots of text",
+          "🔗 Links between words",
+          "✍️ It writes"
+        ]
       }
     },
     {
@@ -1018,6 +1162,18 @@
         "en": "A Waymo driverless car on a street",
         "credit": "Daniel Ramirez from Honolulu, USA, CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car._(52194843144).jpg"
+      },
+      "steps": {
+        "fr": [
+          "📡 Capteurs",
+          "🧠 Décision",
+          "🚕 Sans conducteur"
+        ],
+        "en": [
+          "📡 Sensors",
+          "🧠 Decision",
+          "🚕 No driver"
+        ]
       }
     },
     {
@@ -1091,6 +1247,18 @@
         "en": "The IBM Quantum System One quantum computer",
         "credit": "OJB Quantum, CC BY 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg"
+      },
+      "steps": {
+        "fr": [
+          "❄️ Très grand froid",
+          "⚛️ Des qubits",
+          "⚡ Certains calculs filent"
+        ],
+        "en": [
+          "❄️ Extreme cold",
+          "⚛️ Qubits",
+          "⚡ Some sums fly"
+        ]
       }
     },
     {
@@ -1164,6 +1332,18 @@
         "en": "Hands preparing a dose of Covid-19 vaccine",
         "credit": "United States Census, Public domain",
         "url": "https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg"
+      },
+      "steps": {
+        "fr": [
+          "✉️ Un message ARN",
+          "🏭 La cellule le lit",
+          "🛡️ Le corps se défend"
+        ],
+        "en": [
+          "✉️ An RNA message",
+          "🏭 The cell reads it",
+          "🛡️ The body defends"
+        ]
       }
     },
     {
@@ -1238,6 +1418,18 @@
         "en": "A protein shape predicted by AlphaFold",
         "credit": "Glitt006, CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:AlphaFold_Prediction_of_ZNF821_Protein.png"
+      },
+      "steps": {
+        "fr": [
+          "🔤 Une suite d'acides aminés",
+          "🧠 L'IA calcule",
+          "🧩 La forme 3D"
+        ],
+        "en": [
+          "🔤 A chain of amino acids",
+          "🧠 AI computes",
+          "🧩 The 3D shape"
+        ]
       }
     },
     {
@@ -1311,6 +1503,18 @@
         "en": "Inside the target chamber of the NIF giant laser used for fusion",
         "credit": "Lawrence Livermore National Security, CC BY-SA 3.0",
         "url": "https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🔦 Des lasers",
+          "💥 Les atomes fusionnent",
+          "🔆 De l'énergie"
+        ],
+        "en": [
+          "🔦 Lasers",
+          "💥 Atoms fuse",
+          "🔆 Energy"
+        ]
       }
     },
     {
@@ -1391,6 +1595,18 @@
         "en": "An Ozempic injection pen, a medicine of the GLP-1 family",
         "credit": "HualinXMN, CC BY-SA 4.0",
         "url": "https://commons.wikimedia.org/wiki/File:Ozempic%C2%AE_3ml.jpg"
+      },
+      "steps": {
+        "fr": [
+          "💉 Une piqûre",
+          "🧠 Moins faim",
+          "⚖️ Perte de poids"
+        ],
+        "en": [
+          "💉 An injection",
+          "🧠 Less hunger",
+          "⚖️ Weight loss"
+        ]
       }
     },
     {
@@ -1464,6 +1680,18 @@
         "en": "A flexible brain-computer interface up close (an example of this kind of device)",
         "credit": "Jesse Emspak, Public domain",
         "url": "https://commons.wikimedia.org/wiki/File:Flexible_Brain-Computer_Interface.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🧠 Le cerveau",
+          "🔌 Des électrodes",
+          "🖱️ Un curseur bouge"
+        ],
+        "en": [
+          "🧠 The brain",
+          "🔌 Electrodes",
+          "🖱️ A cursor moves"
+        ]
       }
     },
     {
@@ -1528,7 +1756,27 @@
           "url": "https://www.statnews.com/2025/02/03/united-therapeutics-xenotransplantation-clinical-trial/",
           "status": "checked"
         }
-      ]
+      ],
+      "steps": {
+        "fr": [
+          "🐖 Porc modifié",
+          "🫘 Un rein",
+          "🧑 Greffé à un patient"
+        ],
+        "en": [
+          "🐖 Edited pig",
+          "🫘 A kidney",
+          "🧑 Given to a patient"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/pig-organ.jpg",
+        "fit": "cover",
+        "fr": "Un chirurgien en pleine opération (photo générale, pas cette opération)",
+        "en": "A surgeon during an operation (general photo, not that operation)",
+        "credit": "Tyler Frew MD, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plastic_Surgeon_Performing_Surgery_in_Operating_Room.jpg"
+      }
     },
     {
       "id": "moon",
@@ -1601,6 +1849,18 @@
         "en": "The SLS rocket lifting off for the Artemis II mission",
         "credit": "https://www.nasa.gov/marshall/, Public domain",
         "url": "https://commons.wikimedia.org/wiki/File:Artemis_II_launch_(SLS_MAF_20260401_ArtemisIILaunch_02)_crop.jpg"
+      },
+      "steps": {
+        "fr": [
+          "🚀 Départ",
+          "🌕 Tour de la Lune",
+          "🌍 Retour"
+        ],
+        "en": [
+          "🚀 Launch",
+          "🌕 Around the Moon",
+          "🌍 Home"
+        ]
       }
     },
     {
@@ -1661,7 +1921,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🙋 L'élève demande",
+          "🤖 L'IA adapte",
+          "💡 Il comprend"
+        ],
+        "en": [
+          "🙋 A pupil asks",
+          "🤖 AI adapts",
+          "💡 They get it"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/ai-tutor.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2027 : des élèves travaillent sur ordinateur en classe",
+        "en": "A photo from today, not 2027: pupils working on laptops in class",
+        "credit": "Theguypienamedsigh, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Classroom.jpg"
+      }
     },
     {
       "id": "salt-batteries",
@@ -1721,7 +2001,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "☀️ Soleil le jour",
+          "🧂 Stocké dans le sel",
+          "💡 Lumière la nuit"
+        ],
+        "en": [
+          "☀️ Sun by day",
+          "🧂 Stored with salt",
+          "💡 Light at night"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/salt-batteries.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2028 : un lampadaire solaire avec sa batterie",
+        "en": "A photo from today, not 2028: a solar street light with its battery",
+        "credit": "Adoscam, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lampe_sollaire_au_village.jpg"
+      }
     },
     {
       "id": "translation-earbud",
@@ -1781,7 +2081,27 @@
           "freedom": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🗣️ Une langue",
+          "🎧 Traduite",
+          "👂 Dans la tienne"
+        ],
+        "en": [
+          "🗣️ One language",
+          "🎧 Translated",
+          "👂 Into yours"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/translation-earbud.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2029 : des écouteurs sans fil",
+        "en": "A photo from today, not 2029: wireless earbuds",
+        "credit": "Premeditated, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Nothing_ear_(1)_earphones_(black).jpg"
+      }
     },
     {
       "id": "care-robot",
@@ -1841,7 +2161,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "👵 Une personne seule",
+          "🤖 Le robot veille",
+          "📞 Il prévient"
+        ],
+        "en": [
+          "👵 Someone alone",
+          "🤖 The robot watches",
+          "📞 It calls for help"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/care-robot.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2030 : Paro, un robot-phoque utilisé auprès de personnes âgées",
+        "en": "A photo from today, not 2030: Paro, a robot seal used with elderly people",
+        "credit": "Aaron Biggs, Flickr user ehjayb, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paro_robot.jpg"
+      }
     },
     {
       "id": "air-water",
@@ -1901,7 +2241,27 @@
           "planet": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🌫️ Air humide",
+          "🕸️ Capter les gouttes",
+          "🚰 Eau à boire"
+        ],
+        "en": [
+          "🌫️ Damp air",
+          "🕸️ Catch drops",
+          "🚰 Drinking water"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/air-water.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2031 : un filet qui recueille l'eau du brouillard",
+        "en": "A photo from today, not 2031: a net that collects water from fog",
+        "credit": "Pontificia Universidad Católica de Chile, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Atrapanieblas_en_Alto_Patache.jpg"
+      }
     },
     {
       "id": "reef-robots",
@@ -1960,7 +2320,27 @@
           "freedom": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🪸 Récif abîmé",
+          "🤖 Le robot replante",
+          "🐠 La vie revient"
+        ],
+        "en": [
+          "🪸 Damaged reef",
+          "🤖 A robot replants",
+          "🐠 Life returns"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/reef-robots.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2032 : un récif de corail",
+        "en": "A photo from today, not 2032: a coral reef",
+        "credit": "Toby Hudson, CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg"
+      }
     },
     {
       "id": "short-sleep",
@@ -2020,7 +2400,27 @@
           "freedom": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "💊 Un traitement",
+          "🛌 4 heures de sommeil",
+          "⏰ Des journées plus longues"
+        ],
+        "en": [
+          "💊 A treatment",
+          "🛌 4 hours of sleep",
+          "⏰ Longer days"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/short-sleep.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2033 : des bureaux encore allumés la nuit",
+        "en": "A photo from today, not 2033: offices still lit at night",
+        "credit": "Wilfredo Rodríguez (Wilfredor), CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:Office_towers_with_lit_windows_at_night,_S%C3%A3o_Paulo.jpg"
+      }
     },
     {
       "id": "health-forecast",
@@ -2079,7 +2479,27 @@
           "sharing": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "⌚ La montre mesure",
+          "📈 L'IA repère",
+          "🩺 Agir avant"
+        ],
+        "en": [
+          "⌚ The watch measures",
+          "📈 AI spots",
+          "🩺 Act early"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/health-forecast.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2034 : une montre connectée au poignet",
+        "en": "A photo from today, not 2034: a smartwatch on a wrist",
+        "credit": "Shixart1985, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:A_child_wears_a_smartwatch_on_her_wrist_while_picking_grass.jpg"
+      }
     },
     {
       "id": "sun-shield",
@@ -2139,7 +2559,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🎈 Particules en altitude",
+          "☀️ Lumière renvoyée",
+          "🌡️ Moins chaud"
+        ],
+        "en": [
+          "🎈 Particles up high",
+          "☀️ Light bounced back",
+          "🌡️ Cooler"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/sun-shield.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2035 : la haute atmosphère vue de l'espace",
+        "en": "A photo from today, not 2035: the upper atmosphere seen from space",
+        "credit": "ISS Expedition 23 crew, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_from_the_ISS.JPG"
+      }
     },
     {
       "id": "vertical-farms",
@@ -2199,7 +2639,27 @@
           "sharing": -3
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🏢 Des étages",
+          "💡 Des lampes",
+          "🥬 Des légumes en ville"
+        ],
+        "en": [
+          "🏢 Floors",
+          "💡 Lamps",
+          "🥬 City vegetables"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/vertical-farms.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2036 : des plantes cultivées sous lampes, à étages",
+        "en": "A photo from today, not 2036: plants grown on shelves under lamps",
+        "credit": "Matti Blume, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Greenhub,_Agritechnica_2023,_Hanover_(P1140976).jpg"
+      }
     },
     {
       "id": "animal-language",
@@ -2259,7 +2719,27 @@
           "freedom": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🎙️ Écouter les chants",
+          "🧠 L'IA décode",
+          "🐋 On répond"
+        ],
+        "en": [
+          "🎙️ Record songs",
+          "🧠 AI decodes",
+          "🐋 We answer"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/animal-language.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2037 : une baleine à bosse",
+        "en": "A photo from today, not 2037: a humpback whale",
+        "credit": "Wikimedia Commons, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg"
+      }
     },
     {
       "id": "planned-city",
@@ -2319,7 +2799,27 @@
           "sharing": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "📷 La ville mesure",
+          "🧠 L'IA décide",
+          "🚦 Tout s'ajuste"
+        ],
+        "en": [
+          "📷 The city measures",
+          "🧠 AI decides",
+          "🚦 All adjusts"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/planned-city.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2038 : un grand carrefour de Tokyo, plein d'écrans",
+        "en": "A photo from today, not 2038: a large Tokyo crossing full of screens",
+        "credit": "David Kernan, CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"
+      }
     },
     {
       "id": "slow-ageing",
@@ -2378,7 +2878,27 @@
           "health": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🧬 Les cellules",
+          "💊 Un traitement",
+          "🎂 Vieillir moins vite"
+        ],
+        "en": [
+          "🧬 Cells",
+          "💊 A treatment",
+          "🎂 Ageing slower"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/slow-ageing.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2039 : une grand-mère et une enfant",
+        "en": "A photo from today, not 2039: a grandmother and a child",
+        "credit": "邱鈺鋒, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Grandmother_and_granddaughter%EF%BC%BFtaiwan.jpg"
+      }
     },
     {
       "id": "carbon-towers",
@@ -2437,7 +2957,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "💨 L'air entre",
+          "🧲 CO₂ retenu",
+          "🪨 Stocké sous terre"
+        ],
+        "en": [
+          "💨 Air goes in",
+          "🧲 CO₂ trapped",
+          "🪨 Stored underground"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/carbon-towers.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2040 : une installation industrielle d'aujourd'hui",
+        "en": "A photo from today, not 2040: an industrial plant of today",
+        "credit": "Acroterion, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Red_Trail_Energy_ethanol_CO2_capture_plant_Richardton_ND1.jpg"
+      }
     },
     {
       "id": "artificial-womb",
@@ -2497,7 +3037,27 @@
           "sharing": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "👶 Un grand prématuré",
+          "🫧 Une poche protectrice",
+          "🌱 Il grandit"
+        ],
+        "en": [
+          "👶 A very early baby",
+          "🫧 A protective pouch",
+          "🌱 It grows"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/artificial-womb.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2041 : des couveuses pour nouveau-nés à l'hôpital",
+        "en": "A photo from today, not 2041: incubators for newborns in a hospital",
+        "credit": "Manu Dias / AGECOM, CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:UTI_Neonatal_-_Hospital_M%C3%A1rio_Dourado_Sobrinho_-_Irec%C3%AA_-_BA.jpg"
+      }
     },
     {
       "id": "month-forecast",
@@ -2558,7 +3118,27 @@
           "freedom": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🛰️ Des satellites",
+          "🧠 Des calculs",
+          "📅 Un mois d'avance"
+        ],
+        "en": [
+          "🛰️ Satellites",
+          "🧠 Computing",
+          "📅 A month ahead"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/month-forecast.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2042 : des tempêtes vues par un satellite météo",
+        "en": "A photo from today, not 2042: storms seen by a weather satellite",
+        "credit": "NASA Goddard Space Flight Center from Greenbelt, MD, USA, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Satellite_Eyes_First_Major_Atlantic_Hurricane_in_3_Years-_Gonzalo_(15521166396).jpg"
+      }
     },
     {
       "id": "touch-presence",
@@ -2618,7 +3198,27 @@
           "sharing": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🥽 Un casque",
+          "🧤 Des gants",
+          "🤝 Toucher à distance"
+        ],
+        "en": [
+          "🥽 A headset",
+          "🧤 Gloves",
+          "🤝 Touch from afar"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/touch-presence.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2043 : un casque de réalité virtuelle et des gants tactiles",
+        "en": "A photo from today, not 2043: a virtual reality headset and touch gloves",
+        "credit": "Airman 1st Class Colin Hollowell, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Chief_Master_Sgt._Mark_Umfleet,_317th_Airlift_Wing_command_chief,_tests_HaptX_Gloves_Development_Kit_2_at_Dyess_Air_Force_Base,_Texas,_May_10,_2021.jpg"
+      }
     },
     {
       "id": "ai-delegate",
@@ -2677,7 +3277,27 @@
           "sharing": -1
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🙋 Tes valeurs",
+          "🤖 Ton délégué IA",
+          "🗳️ Il vote pour toi"
+        ],
+        "en": [
+          "🙋 Your values",
+          "🤖 Your AI delegate",
+          "🗳️ It votes for you"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/ai-delegate.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2044 : une urne électronique",
+        "en": "A photo from today, not 2044: an electronic ballot box",
+        "credit": "Douglas W. Jones, CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:ES%26S_M100_precinct-count_ballot_scanner.jpg"
+      }
     },
     {
       "id": "floating-towns",
@@ -2738,7 +3358,27 @@
           "planet": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "🌊 La mer monte",
+          "🏠 Maisons flottantes",
+          "⚓ Un quartier sur l'eau"
+        ],
+        "en": [
+          "🌊 Seas rise",
+          "🏠 Floating homes",
+          "⚓ A town on water"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/floating-towns.jpg",
+        "fit": "cover",
+        "fr": "Photo d'aujourd'hui, pas de 2045 : des maisons flottantes",
+        "en": "A photo from today, not 2045: floating houses",
+        "credit": "Gabriele Giuseppini, CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Floating_Houses_on_Brigantijnkade_-_panoramio.jpg"
+      }
     },
     {
       "id": "resource-ai",
@@ -2798,7 +3438,27 @@
           "sharing": -2
         }
       },
-      "sources": []
+      "sources": [],
+      "steps": {
+        "fr": [
+          "📊 L'eau, l'énergie, la nourriture",
+          "🧠 L'IA calcule",
+          "🤝 Un partage proposé"
+        ],
+        "en": [
+          "📊 Water, energy, food",
+          "🧠 AI computes",
+          "🤝 A proposed share"
+        ]
+      },
+      "image": {
+        "src": "/img/innovations/resource-ai.jpg",
+        "fit": "contain",
+        "fr": "Photo d'aujourd'hui, pas de 2046 : la Terre vue de l'espace",
+        "en": "A photo from today, not 2046: Earth seen from space",
+        "credit": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans, Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+      }
     }
   ]
 }

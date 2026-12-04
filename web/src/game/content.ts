@@ -56,6 +56,8 @@ export interface Card {
   sources: Source[]
   /** A photo of the innovation. Without one, the card shows a drawing. */
   image?: Photo
+  /** Three short steps showing how it works. */
+  steps?: { fr: string[]; en: string[] }
 }
 
 export interface Named {
@@ -217,6 +219,17 @@ export function parseContent(raw: unknown): Parsed {
       image = { src, url, fit: img.fit === 'contain' ? 'contain' : 'cover', fr: text(img.fr, `${at}.fr`, 160), en: text(img.en, `${at}.en`, 160), credit: text(img.credit, `${at}.credit`, 160) }
     }
 
+    let steps: Card['steps']
+    if (c.steps !== undefined) {
+      const raw = obj(c.steps, `${where}.steps`)
+      const three = (v: unknown, at: string) => {
+        const items = list(v, at)
+        if (items.length !== 3) errors.push(`${at}: exactly 3 steps`)
+        return items.map((x, j) => text(x, `${at}[${j}]`, 48))
+      }
+      steps = { fr: three(raw.fr, `${where}.steps.fr`), en: three(raw.en, `${where}.steps.en`) }
+    }
+
     const fx = obj(c.effects, `${where}.effects`)
     return {
       id,
@@ -230,6 +243,7 @@ export function parseContent(raw: unknown): Parsed {
       effects: { helpful: effects(fx.helpful, `${where}.effects.helpful`), harmful: effects(fx.harmful, `${where}.effects.harmful`) },
       sources,
       ...(image ? { image } : {}),
+      ...(steps ? { steps } : {}),
     }
   })
 

@@ -11,6 +11,7 @@ import { Ending } from './Ending'
 import { clearFlights, launch } from './flight'
 import { PlayCard } from './PlayCard'
 import { Bloom, Crack } from './Result'
+import { Forge } from './Ai'
 import { parseRoute, type Route } from './route'
 import { Start } from './Start'
 import { TopBar } from './TopBar'
@@ -180,14 +181,16 @@ export function Game({ content = CONTENT }: { content?: Content }) {
           {s.skip}
         </button>
       ) : null}
-      <TopBar s={s} lang={lang} setLang={setLang} options={options} atEnd={route.name === 'end'} />
+      <TopBar s={s} lang={lang} setLang={setLang} options={options} atEnd={route.name === 'end'} atForge={route.name === 'forge'} />
       {content.placeholder ? <p className="provisional">{s.placeholder}</p> : null}
       {!kept ? <p className="note">{s.noSave}</p> : null}
       <p className="sr" role="status">
         {said}
       </p>
 
-      {route.name === 'end' ? (
+      {route.name === 'forge' ? (
+        <Forge content={content} lang={lang} s={s} headingRef={heading} />
+      ) : route.name === 'end' ? (
         <Ending content={content} lang={lang} s={s} choices={game.choices} visit={visit} headingRef={heading} onReplay={replay} />
       ) : !card ? (
         <Start content={content} lang={lang} s={s} choices={game.choices} headingRef={heading} onStart={start} onResume={resume} />

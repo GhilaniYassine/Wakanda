@@ -11,7 +11,7 @@ interface Option {
   toggle: () => void
 }
 
-export function TopBar({ s, lang, setLang, options, atEnd }: { s: Strings; lang: Lang; setLang: (lang: Lang) => void; options: Option[]; atEnd: boolean }) {
+export function TopBar({ s, lang, setLang, options, atEnd, atForge }: { atForge: boolean; s: Strings; lang: Lang; setLang: (lang: Lang) => void; options: Option[]; atEnd: boolean }) {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
   const gear = useRef<HTMLButtonElement>(null)
@@ -63,6 +63,9 @@ export function TopBar({ s, lang, setLang, options, atEnd }: { s: Strings; lang:
           </div>
         ) : null}
       </div>
+      <a className="button forgelink" href="#/forge" aria-current={atForge ? 'page' : undefined}>
+        <span aria-hidden="true">⚒️</span> {lang === 'fr' ? 'Forge IA' : 'AI forge'}
+      </a>
       <a className="button mine" href="#/2046" aria-current={atEnd ? 'page' : undefined}>
         {s.my2046}
       </a>
